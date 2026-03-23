@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inazuma Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}:root{--bg:#080c10;--surface:#0d1219;--surface2:#131a24;--blue:#1e8fff;--blue-glow:rgba(30,143,255,.25);--orange:#ff6b1a;--orange-glow:rgba(255,107,26,.2);--text:#f0f4f8;--text-dim:#7a8a9a;--border:rgba(255,255,255,.07);--font-display:'Bebas Neue',sans-serif;--font:'Outfit',sans-serif;}html,body{height:100%;}body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;}.bg-field{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(30,143,255,.08) 0%,transparent 70%),radial-gradient(ellipse 40% 30% at 80% 20%,rgba(255,107,26,.06) 0%,transparent 60%),var(--bg);}.bg-lines{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 100% 100% at 50% 100%,black 20%,transparent 80%);}.bg-pitch{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:0;width:900px;height:420px;border:1px solid rgba(255,255,255,.04);border-bottom:none;border-radius:180px 180px 0 0;background:transparent;pointer-events:none;}.bg-pitch::before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:240px;height:120px;border:1px solid rgba(255,255,255,.04);border-bottom:none;border-radius:120px 120px 0 0;}.bg-pitch::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;border:1px solid rgba(255,255,255,.04);border-radius:50%;}.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;}header{padding:24px 40px;display:flex;align-items:center;justify-content:space-between;}.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}.logo-icon{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--blue),#0a5fa8);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 20px var(--blue-glow);}.logo-text{font-family:var(--font-display);font-size:22px;letter-spacing:.08em;background:linear-gradient(90deg,var(--text),var(--text-dim));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}.header-links{display:flex;align-items:center;gap:8px;}.btn-ghost{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}.btn-ghost:hover{border-color:rgba(255,255,255,.15);color:var(--text);}.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 24px;text-align:center;}.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;border:1px solid rgba(30,143,255,.3);background:rgba(30,143,255,.08);font-size:12px;font-weight:500;color:var(--blue);letter-spacing:.06em;text-transform:uppercase;margin-bottom:32px;animation:fadeUp .6s ease both;}.hero-badge::before{content:'⚡';font-size:11px;}.hero-title{font-family:var(--font-display);font-size:clamp(64px,12vw,140px);line-height:.9;letter-spacing:.04em;margin-bottom:8px;animation:fadeUp .6s .1s ease both;}.hero-title .line1{display:block;background:linear-gradient(180deg,#fff 40%,rgba(255,255,255,.5));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}.hero-title .line2{display:block;background:linear-gradient(90deg,var(--blue),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 40px rgba(30,143,255,.4));}.hero-sub{font-size:16px;color:var(--text-dim);font-weight:300;max-width:480px;line-height:1.7;margin-bottom:48px;animation:fadeUp .6s .2s ease both;}.hero-sub strong{color:var(--text);font-weight:500;}.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;width:100%;max-width:400px;box-shadow:0 40px 80px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.03);animation:fadeUp .6s .3s ease both;position:relative;overflow:hidden;}.auth-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(30,143,255,.5),transparent);}.auth-title{font-size:18px;font-weight:600;margin-bottom:6px;}.auth-sub{font-size:13px;color:var(--text-dim);margin-bottom:24px;line-height:1.5;}.btn-google{width:100%;padding:14px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--text);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;}.btn-google:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2);transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.3);}.btn-google svg{width:18px;height:18px;flex-shrink:0;}.divider{display:flex;align-items:center;gap:12px;color:var(--text-dim);font-size:12px;margin:16px 0;}.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}.btn-guest{width:100%;padding:12px 20px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;}.btn-guest:hover{border-color:rgba(255,255,255,.15);color:var(--text);}.auth-note{font-size:11px;color:var(--text-dim);text-align:center;margin-top:16px;line-height:1.5;}.features{display:flex;gap:16px;margin-top:48px;flex-wrap:wrap;justify-content:center;animation:fadeUp .6s .4s ease both;}.feature{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-dim);}.feature-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;}.game-selector{display:none;position:fixed;inset:0;z-index:100;background:var(--bg);flex-direction:column;align-items:center;overflow-y:auto;-webkit-overflow-scrolling:touch;animation:fadeIn .4s ease;}.game-selector.show{display:flex;}.gs-header{width:100%;padding:24px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-shrink:0;}.gs-user{display:flex;align-items:center;gap:10px;}.gs-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--orange));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;}.gs-name{font-size:14px;font-weight:500;}.gs-sub{font-size:11px;color:var(--text-dim);}.btn-signout{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font-family:var(--font);font-size:12px;cursor:pointer;transition:all .2s;}.btn-signout:hover{border-color:rgba(255,100,100,.3);color:#ff6464;}.gs-body{flex:1;width:100%;max-width:1100px;padding:48px 24px 80px;}.gs-title{font-family:var(--font-display);font-size:clamp(36px,6vw,64px);letter-spacing:.04em;margin-bottom:8px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}.gs-sub-title{font-size:15px;color:var(--text-dim);margin-bottom:48px;}.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:32px;}.game-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;}.game-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;}.game-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.15);}.game-card:hover::before{opacity:1;}.game-card.ie1::before{background:radial-gradient(ellipse at top left,rgba(255,107,26,.08),transparent 60%);}.game-card.ie2::before{background:radial-gradient(ellipse at top left,rgba(30,143,255,.08),transparent 60%);}.game-card.ie3::before{background:radial-gradient(ellipse at top left,rgba(46,200,100,.08),transparent 60%);}.game-card.go::before{background:radial-gradient(ellipse at top left,rgba(200,100,255,.08),transparent 60%);}.game-card.gocs::before{background:radial-gradient(ellipse at top left,rgba(255,200,30,.08),transparent 60%);}.game-card.gogalaxy::before{background:radial-gradient(ellipse at top left,rgba(100,200,255,.08),transparent 60%);}.game-card.romhack::before{background:radial-gradient(ellipse at top left,rgba(255,50,50,.08),transparent 60%);}.game-card-top{display:flex;align-items:center;gap:14px;}.game-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}.game-info{flex:1;min-width:0;}.game-name{font-family:var(--font-display);font-size:22px;letter-spacing:.04em;line-height:1;}.game-full{font-size:11px;color:var(--text-dim);margin-top:3px;}.game-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;flex-shrink:0;}.game-desc{font-size:13px;color:var(--text-dim);line-height:1.6;}.game-tags{display:flex;gap:6px;flex-wrap:wrap;}.game-tag{font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text-dim);}.game-arrow{position:absolute;bottom:20px;right:20px;font-size:18px;color:var(--text-dim);opacity:0;transition:all .2s;transform:translateX(-4px);}.game-card:hover .game-arrow{opacity:1;transform:translateX(0);}.game-card.locked{opacity:.5;cursor:not-allowed;}.game-card.locked:hover{transform:none;}.coming-soon{position:absolute;top:12px;right:12px;font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text-dim);font-weight:500;}.loading-screen{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .4s;}.loading-screen.hidden{opacity:0;pointer-events:none;}.loading-logo{font-family:var(--font-display);font-size:48px;letter-spacing:.08em;background:linear-gradient(90deg,var(--blue),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:pulse 1.5s ease infinite;}.loading-bar{width:200px;height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;}.loading-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:2px;animation:loadBar 1.5s ease forwards;}@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.6;}}@keyframes loadBar{0%{width:0%;}60%{width:70%;}100%{width:100%;}}@media(max-width:600px){header{padding:16px 20px;}.hero{padding:40px 16px 100px;}.auth-card{padding:24px 20px;}.gs-header{padding:16px 20px;}.gs-body{padding:32px 16px 80px;}.games-grid{grid-template-columns:1fr;}}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}:root{--bg:#080c10;--surface:#0d1219;--surface2:#131a24;--surface3:#1a2230;--blue:#1e8fff;--blue-dim:rgba(30,143,255,.15);--orange:#ff6b1a;--green:#2ec864;--purple:#c864ff;--red:#ff3232;--text:#f0f4f8;--text-dim:#7a8a9a;--text-muted:#3a4a5a;--border:rgba(255,255,255,.07);--border-md:rgba(255,255,255,.12);--radius:10px;--radius-lg:16px;--font-display:'Bebas Neue',sans-serif;--font:'Outfit',sans-serif;--accent:var(--blue);--sidebar-w:220px;--topbar-h:56px;}body.game-ie1{--accent:#ff6b1a;--accent-dim:rgba(255,107,26,.15);}body.game-ie2{--accent:#1e8fff;--accent-dim:rgba(30,143,255,.15);}body.game-ie3{--accent:#2ec864;--accent-dim:rgba(46,200,100,.15);}body.game-go{--accent:#c864ff;--accent-dim:rgba(200,100,255,.15);}body.game-romhack{--accent:#ff3232;--accent-dim:rgba(255,50,50,.15);}html{height:100%;}body{height:100%;}body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;}.app-layout{display:flex;height:100vh;overflow:hidden;}.sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;overflow-y:auto;overflow-x:hidden;transition:transform .3s,width .3s;z-index:100;}.sidebar-logo{padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0;}.sidebar-logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#0a5fa8);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}.sidebar-logo-text{font-family:var(--font-display);font-size:16px;letter-spacing:.06em;white-space:nowrap;}.game-pill{margin:12px 16px;padding:8px 12px;border-radius:var(--radius);background:var(--accent-dim,rgba(30,143,255,.1));border:1px solid rgba(30,143,255,.3);display:flex;align-items:center;gap:8px;flex-shrink:0;}.game-pill-icon{font-size:16px;}.game-pill-info{min-width:0;}.game-pill-name{font-family:var(--font-display);font-size:15px;letter-spacing:.04em;color:var(--accent);line-height:1;}.game-pill-sub{font-size:10px;color:var(--text-dim);margin-top:1px;}.sidebar-nav{flex:1;padding:8px 0;}.nav-section{padding:16px 16px 6px;font-size:10px;font-weight:600;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;}.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--text-dim);cursor:pointer;transition:all .15s;font-size:13px;font-weight:500;border-radius:0;position:relative;}.nav-item:hover{background:rgba(255,255,255,.04);color:var(--text);}.nav-item.active{color:var(--accent);background:var(--accent-dim,rgba(30,143,255,.08));}.nav-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0 3px 3px 0;background:var(--accent);}.nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0;}.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border);flex-shrink:0;}.user-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius);background:var(--surface2);cursor:pointer;transition:background .15s;}.user-chip:hover{background:var(--surface3);}.user-chip-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--orange));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}.user-chip-name{font-size:12px;font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.user-chip-action{font-size:10px;color:var(--text-muted);}.topbar{display:none;height:var(--topbar-h);background:var(--surface);border-bottom:1px solid var(--border);align-items:center;padding:0 16px;gap:12px;position:sticky;top:0;z-index:50;flex-shrink:0;}.topbar-menu-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-dim);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;}.topbar-title{font-family:var(--font-display);font-size:18px;letter-spacing:.06em;flex:1;}.topbar-game{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--accent-dim,rgba(30,143,255,.1));color:var(--accent);font-weight:600;}.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;-webkit-overflow-scrolling:touch;}.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px;}.page{display:none;}.page.active{display:block;}.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:16px;}.card-title{font-size:11px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;}.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;}.metric-label{font-size:11px;color:var(--text-dim);margin-bottom:6px;}.metric-value{font-size:26px;font-weight:600;line-height:1;}.metric-sub{font-size:11px;color:var(--text-muted);margin-top:4px;}.player-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}.player-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;cursor:pointer;transition:all .15s;}.player-card:hover{border-color:var(--border-md);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3);}.pc-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}.pc-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;}.pc-name{font-weight:600;font-size:14px;}.pc-meta{font-size:11px;color:var(--text-dim);}.stat-bars{display:flex;flex-direction:column;gap:4px;}.stat-row{display:flex;align-items:center;gap:6px;}.stat-label{font-size:10px;color:var(--text-dim);width:50px;text-align:right;flex-shrink:0;}.stat-bar-bg{flex:1;height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;}.stat-bar-fill{height:100%;border-radius:3px;transition:width .3s;}.stat-val{font-size:11px;font-weight:500;width:24px;text-align:right;}.badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;}.note-badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 10px;border-radius:20px;}.field-wrap{background:linear-gradient(to bottom,#1a6b2a,#2d8a3e);border-radius:var(--radius-lg);position:relative;overflow:hidden;}.field-svg{position:absolute;inset:0;width:100%;height:100%;}.field-slots{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-around;padding:12px 8px;}.field-row{display:flex;justify-content:space-around;align-items:center;}.slot{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;}.slot-circle{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;border:2px solid;flex-shrink:0;position:relative;}.slot-name{font-size:10px;color:#fff;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.8);max-width:56px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.slot-note{font-size:9px;padding:1px 6px;border-radius:8px;color:#fff;font-weight:600;}.sub-tabs{display:flex;gap:4px;background:var(--surface);border-radius:var(--radius);padding:4px;margin-bottom:16px;border:1px solid var(--border);flex-wrap:wrap;}.sub-tab{padding:7px 14px;border-radius:8px;border:none;background:transparent;color:var(--text-dim);cursor:pointer;font-family:var(--font);font-size:12px;font-weight:500;transition:all .15s;white-space:nowrap;}.sub-tab.active{background:var(--surface2);color:var(--text);}.sub-tab:hover:not(.active){background:rgba(255,255,255,.04);}.data-table{width:100%;border-collapse:collapse;font-size:13px;}.data-table th{padding:8px 12px;text-align:left;font-size:10px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);}.data-table td{padding:10px 12px;border-bottom:1px solid var(--border);}.data-table tr:last-child td{border-bottom:none;}.data-table tr:hover td{background:rgba(255,255,255,.02);}.filters-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center;}.search-input{flex:1;min-width:180px;padding:8px 12px;height:36px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:var(--font);font-size:13px;}.search-input:focus{outline:none;border-color:var(--accent);}.filter-select{padding:8px 12px;height:36px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:var(--font);font-size:13px;cursor:pointer;}.btn{padding:8px 16px;height:36px;border-radius:var(--radius);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);}.btn:hover{border-color:var(--border-md);color:var(--text);}.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);}.btn-primary:hover{opacity:.9;color:#fff;}.cmp-grid{display:grid;grid-template-columns:1fr 48px 1fr;gap:16px;align-items:center;margin-bottom:20px;}.cmp-drop{position:relative;}.cmp-trigger{width:100%;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-family:var(--font);font-size:13px;font-weight:500;text-align:left;transition:border-color .15s;}.cmp-trigger:hover,.cmp-trigger.open{border-color:var(--accent);}.cmp-trigger.open{box-shadow:0 0 0 3px rgba(30,143,255,.2);}.cmp-panel{display:none;position:absolute;top:calc(100%+6px);left:0;right:0;background:var(--surface);border:1px solid var(--border-md);border-radius:var(--radius-lg);z-index:300;box-shadow:0 16px 40px rgba(0,0,0,.4);overflow:hidden;}.cmp-panel.open{display:block;}.cmp-search{padding:8px;border-bottom:1px solid var(--border);}.cmp-search input{width:100%;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:13px;}.cmp-list{max-height:260px;overflow-y:auto;}.cmp-group-label{font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;padding:8px 12px 4px;}.cmp-item{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;font-size:13px;transition:background .1s;}.cmp-item:hover{background:var(--surface2);}.cmp-item.selected{color:var(--accent);}.cmp-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}.cmp-arrow{font-size:11px;color:var(--text-muted);flex-shrink:0;transition:transform .15s;}.cmp-trigger.open .cmp-arrow{transform:rotate(180deg);}.radar-wrap{position:relative;height:280px;}.cmp-bar-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:10px;}.cmp-bar-side{display:flex;align-items:center;gap:6px;}.cmp-bar-side.right{flex-direction:row-reverse;}.cmp-bar-bg{flex:1;height:7px;background:var(--surface2);border-radius:4px;overflow:hidden;}.cmp-bar-fill{height:100%;border-radius:4px;}.cmp-stat-label{font-size:10px;color:var(--text-dim);width:56px;text-align:center;flex-shrink:0;}.tier-row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start;}.tier-label{width:48px;height:48px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:22px;flex-shrink:0;}.tier-slots{flex:1;display:flex;gap:6px;flex-wrap:wrap;min-height:48px;background:var(--surface2);border-radius:var(--radius);padding:6px;border:1px solid var(--border);}.tier-player{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;transition:opacity .15s;}.tier-player:hover{opacity:.8;}.formation-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}.tactic-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}.tactic-title{font-size:12px;font-weight:600;margin-bottom:8px;color:var(--text);}.tactic-score{font-size:28px;font-weight:700;line-height:1;margin-bottom:4px;}.tactic-bar-wrap{height:6px;background:var(--surface);border-radius:3px;overflow:hidden;margin-bottom:12px;}.tactic-bar{height:100%;border-radius:3px;}.tactic-detail{font-size:11px;color:var(--text-dim);line-height:1.6;}.history-chart-wrap{position:relative;height:200px;margin-bottom:16px;}.modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px;}.modal-overlay.show{display:flex;}.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);width:100%;max-width:680px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 80px rgba(0,0,0,.5);}.modal-band{padding:20px 24px 16px;position:relative;flex-shrink:0;}.modal-close{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:var(--text);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}.modal-body{flex:1;overflow-y:auto;padding:20px 24px;}.sidebar-overlay{display:none;position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);}.sidebar-overlay.show{display:block;}@media(max-width:900px){:root{--sidebar-w:240px;}.sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);transition:transform .3s;}.sidebar.open{transform:translateX(0);}.topbar{display:flex;}.main{overflow:hidden;}.metric-grid{grid-template-columns:repeat(2,1fr);}.player-grid{grid-template-columns:1fr;}.formation-grid{grid-template-columns:1fr;}.cmp-grid{grid-template-columns:1fr auto 1fr;}.content{padding:16px;}}@media(max-width:480px){.metric-grid{grid-template-columns:repeat(2,1fr);gap:8px;}.metric-value{font-size:20px;}.sub-tabs{gap:2px;}.sub-tab{padding:6px 10px;font-size:11px;}.cmp-grid{grid-template-columns:1fr;gap:8px;}.cmp-vs{display:none;}.content{padding:12px;}.card{padding:14px;}}::-webkit-scrollbar{width:4px;height:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:4px;}</style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landingApp" style="min-height:100vh;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+
+
+<!-- Loading -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-logo">INAZUMA</div>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- Background -->
+<div class="bg-field"></div>
+<div class="bg-lines"></div>
+<div class="bg-pitch"></div>
+
+<!-- Main App -->
+<div class="app" id="landingPage">
+  <header>
+    <a class="logo" href="#">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">INAZUMA DASHBOARD</span>
+    </a>
+    <div class="header-links">
+      <a href="https://github.com" class="btn-ghost" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+      <main class="hero" style="padding:20px 24px;justify-content:center;min-height:100vh;">
+    <div style="width:100%;max-width:400px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div class="hero-badge" style="margin-bottom:16px;">Plateforme d'analyse</div>
+        <h1 class="hero-title" style="font-size:clamp(48px,10vw,90px);margin-bottom:12px;">
+          <span class="line1">INAZUMA</span>
+          <span class="line2">DASHBOARD</span>
+        </h1>
+        <p style="font-size:13px;color:var(--text-dim);line-height:1.5;">IE1, IE2, IE3, GO, CS, Galaxy &amp; ROM Hacks</p>
+      </div>
+      <div class="auth-card" style="animation:none;">
+        <div class="auth-title" style="margin-bottom:4px;">Commencer ⚡</div>
+        <div class="auth-sub" style="margin-bottom:16px;">Tes données sont sauvegardées localement.</div>
+        <div style="margin-bottom:10px;">
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:5px;">Ton pseudo (optionnel)</div>
+          <input type="text" id="usernameInput" placeholder="Ex: Endou, Gouenji..."
+            style="width:100%;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#f0f4f8;font-family:var(--font);font-size:14px;outline:none;-webkit-appearance:none;"
+            onkeydown="if(event.key==='Enter')signIn()">
+        </div>
+        <button onclick="signIn()" style="width:100%;padding:13px;border-radius:12px;border:none;background:var(--blue);color:#fff;font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:10px;">
+          ⚡ Entrer dans le Dashboard
+        </button>
+        <button class="btn-guest" onclick="continueAsGuest()" style="width:100%;padding:10px;border-radius:12px;">
+          Continuer en invité
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Game Selector (après connexion) -->
+<div class="game-selector" id="gameSelector">
+  <div class="gs-header">
+    <a class="logo" href="#">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">INAZUMA DASHBOARD</span>
+    </a>
+    <div class="gs-user">
+      <div class="gs-avatar" id="userAvatar">?</div>
+      <div>
+        <div class="gs-name" id="userName">Joueur</div>
+        <div class="gs-sub" id="userEmail">Mode invité</div>
+      </div>
+      <button class="btn-signout" onclick="signOut()">Déconnexion</button>
+    </div>
+  </div>
+
+  <div class="gs-body">
+    <div class="gs-title">CHOISIR UN JEU</div>
+    <div class="gs-sub-title">Sélectionne l'univers Inazuma Eleven que tu veux analyser</div>
+
+    <div class="games-grid">
+
+      <!-- IE1 -->
+      <div class="game-card ie1" onclick="openGame('ie1')">
+        <div class="game-card-top">
+          <div class="game-icon" style="background:rgba(255,107,26,.15);border:1px solid rgba(255,107,26,.3);">🔥</div>
+          <div class="game-info">
+            <div class="game-name" style="color:#ff6b1a;">INAZUMA 1</div>
+            <div class="game-full">Inazuma Eleven — DS</div>
+          </div>
+          <div class="game-badge" style="background:rgba(255,107,26,.15);color:#ff6b1a;border:1px solid rgba(255,107,26,.3);">IE1</div>
+        </div>
+        <div class="game-desc">Le jeu original. Raimon, Occult, Royal Academy et les premières légendes.</div>
+        <div class="game-tags">
+          <span class="game-tag">DS</span><span class="game-tag">2008</span><span class="game-tag">Originale</span>
+        </div>
+        <div class="game-arrow">→</div>
+      </div>
+
+      <!-- IE2 -->
+      <div class="game-card ie2" onclick="openGame('ie2')">
+        <div class="game-card-top">
+          <div class="game-icon" style="background:rgba(30,143,255,.15);border:1px solid rgba(30,143,255,.3);">⚡</div>
+          <div class="game-info">
+            <div class="game-name" style="color:#1e8fff;">INAZUMA 2</div>
+            <div class="game-full">Inazuma Eleven 2 — DS</div>
+          </div>
+          <div class="game-badge" style="background:rgba(30,143,255,.15);color:#1e8fff;border:1px solid rgba(30,143,255,.3);">IE2</div>
+        </div>
+        <div class="game-desc">Firestorm & Blizzard. Wild, Brainwashing, Gemini Storm — l'ère des organisations.</div>
+        <div class="game-tags">
+          <span class="game-tag">DS</span><span class="game-tag">2009</span><span class="game-tag">Originale</span>
+        </div>
+        <div class="game-arrow">→</div>
+      </div>
+
+      <!-- IE3 -->
+      <div class="game-card ie3" onclick="openGame('ie3')">
+        <div class="game-card-top">
+          <div class="game-icon" style="background:rgba(46,200,100,.15);border:1px solid rgba(46,200,100,.3);">🌍</div>
+          <div class="game-info">
+            <div class="game-name" style="color:#2ec864;">INAZUMA 3</div>
+            <div class="game-full">Inazuma Eleven 3 — DS</div>
+          </div>
+          <div class="game-badge" style="background:rgba(46,200,100,.15);color:#2ec864;border:1px solid rgba(46,200,100,.3);">IE3</div>
+        </div>
+        <div class="game-desc">La Coupe du Monde. Team Ogre, Little Giants — le sommet de la trilogie DS.</div>
+        <div class="game-tags">
+          <span class="game-tag">DS</span><span class="game-tag">2010</span><span class="game-tag">Originale</span>
+        </div>
+        <div class="game-arrow">→</div>
+      </div>
+
+      <!-- GO -->
+      <div class="game-card go locked">
+        <div class="coming-soon">Bientôt</div>
+        <div class="game-card-top">
+          <div class="game-icon" style="background:rgba(200,100,255,.15);border:1px solid rgba(200,100,255,.3);">⭐</div>
+          <div class="game-info">
+            <div class="game-name" style="color:#c864ff;">GO</div>
+            <div class="game-full">Inazuma Eleven GO — 3DS</div>
+          </div>
+          <div class="game-badge" style="background:rgba(200,100,255,.15);color:#c864ff;border:1px solid rgba(200,100,255,.3);">GO</div>
+        </div>
+        <div class="game-desc">Nouvelle génération. Raimon remis à zéro, Fifth Sector et les Keshin.</div>
+        <div class="game-tags">
+          <span class="game-tag">3DS</span><span class="game-tag">2011</span>
+        </div>
+      </div>
+
+      <!-- GO CS -->
+      <div class="game-card gocs locked">
+        <div class="coming-soon">Bientôt</div>
+        <div class="game-card-top">
+          <div class="game-icon" style="background:rgba(255,200,30,.15);border:1px solid rgba(255,200,30,.3);">⏰</div>
+          <div class="game-info">
+            <div class="game-name" style="color:#ffc81e;">GO CS</div>
+            <div class="game-full">GO Chrono Stones — 3DS</div>
+          </div>
+          <div class="game-badge" style="background:rgba(255,200,30,.15);color:#ffc81e;border:1px solid rgba(255,200,30,.3);">CS</div>
+        </div>
+        <div class="game-desc">Voyage dans le temps, Mixi Max et les El Dorado. L'opus le plus ambitieux.</div>
+        <div class="game-tags">
+          <span class="game-tag">3DS</span><span class="game-tag">2012</span>
+        </div>
+      </div>
+
+      <!-- GO Galaxy -->
+      <div class="game-card gogalaxy locked">
+        <div class="coming-soon">Bientôt</div>
+        <div class="game-card-top">
+          <div class="game-icon" style="background:rgba(100,200,255,.15);border:1px solid rgba(100,200,255,.3);">🚀</div>
+          <div class="game-info">
+            <div class="game-name" style="color:#64c8ff;">GALAXY</div>
+            <div class="game-full">GO Galaxy — 3DS</div>
+          </div>
+          <div class="game-badge" style="background:rgba(100,200,255,.15);color:#64c8ff;border:1px solid rgba(100,200,255,.3);">GLX</div>
+        </div>
+        <div class="game-desc">Football intergalactique. Inazuma Japan contre les équipes extraterrestres.</div>
+        <div class="game-tags">
+          <span class="game-tag">3DS</span><span class="game-tag">2013</span>
+        </div>
+      </div>
+
+      <!-- ROM HACKS -->
+      <div class="game-card romhack" onclick="openGame('romhack')" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:20px;">
+        <div class="game-icon" style="background:rgba(255,50,50,.15);border:1px solid rgba(255,50,50,.3);width:56px;height:56px;font-size:26px;flex-shrink:0;">💀</div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <div class="game-name" style="font-family:var(--font-display);font-size:22px;letter-spacing:.04em;color:#ff3232;">ROM HACKS</div>
+            <div class="game-badge" style="background:rgba(255,50,50,.15);color:#ff3232;border:1px solid rgba(255,50,50,.3);">CUSTOM</div>
+          </div>
+          <div class="game-desc">IE Souls, Extreme versions et autres mods communautaires. Importe ta save et analyse ton équipe custom.</div>
+          <div class="game-tags" style="margin-top:8px;">
+            <span class="game-tag">IE2 Souls</span><span class="game-tag">IE3 Extreme</span><span class="game-tag">Community</span><span class="game-tag">Import Save</span>
+          </div>
+        </div>
+        <div class="game-arrow" style="position:static;opacity:1;font-size:24px;">→</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ── AUTH ──────────────────────────────────────────────────────
+let currentUser = null;
+
+function init() {
+  // Masque le loading
+  setTimeout(function() {
+    document.getElementById('loadingScreen').classList.add('hidden');
+  }, 1600);
+
+  // Vérifie si déjà connecté
+  try {
+    const saved = localStorage.getItem('ie_user');
+    if (saved) {
+      currentUser = JSON.parse(saved);
+      showGameSelector();
+    }
+  } catch(e) {}
+}
+
+function signIn() {
+  const input = document.getElementById('usernameInput');
+  const name = (input ? input.value.trim() : '') || 'Joueur';
+  currentUser = {
+    name: name,
+    email: '',
+    avatar: name[0].toUpperCase(),
+    isGuest: false
+  };
+  saveUser();
+  showGameSelector();
+}
+
+function signInWithGoogle() { signIn(); }
+
+function handleGoogleResponse(response) {
+  // Décode le JWT Google
+  const payload = JSON.parse(atob(response.credential.split('.')[1]));
+  currentUser = {
+    name: payload.name,
+    email: payload.email,
+    avatar: payload.name[0].toUpperCase(),
+    picture: payload.picture,
+    isGuest: false
+  };
+  saveUser();
+  showGameSelector();
+}
+
+function continueAsGuest() {
+  currentUser = {
+    name: 'Invité',
+    email: 'Mode invité',
+    avatar: '👤',
+    isGuest: true
+  };
+  saveUser();
+  showGameSelector();
+}
+
+function saveUser() {
+  try { localStorage.setItem('ie_user', JSON.stringify(currentUser)); } catch(e) {}
+}
+
+function signOut() {
+  currentUser = null;
+  try { localStorage.removeItem('ie_user'); } catch(e) {}
+  document.getElementById('gameSelector').classList.remove('show');
+}
+
+function showGameSelector() {
+  // Met à jour l'UI utilisateur
+  const avatar = document.getElementById('userAvatar');
+  const name = document.getElementById('userName');
+  const email = document.getElementById('userEmail');
+  if (avatar) avatar.textContent = currentUser.avatar || '?';
+  if (name) name.textContent = currentUser.name || 'Joueur';
+  if (email) email.textContent = currentUser.email || '';
+  document.getElementById('gameSelector').classList.add('show');
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────
+function openGame(gameId) {
+  // Sauvegarde le jeu sélectionné et redirige vers le dashboard
+  try { localStorage.setItem('ie_selected_game', gameId); } catch(e) {}
+  // Redirige vers app.html avec le jeu en paramètre
+  window.location.href = 'app.html?game=' + gameId;
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+init();
+</script>
+
+</div>
+
+<!-- DASHBOARD APP -->
+<div id="dashboardApp" style="display:none;">
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon" id="sidebarIcon">⚡</div>
+      <span class="sidebar-logo-text">INAZUMA</span>
+    </div>
+
+    <div class="game-pill" id="gamePill">
+      <span class="game-pill-icon" id="gamePillIcon">⚡</span>
+      <div class="game-pill-info">
+        <div class="game-pill-name" id="gamePillName">IE2</div>
+        <div class="game-pill-sub" id="gamePillSub">Inazuma Eleven 2</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">Analyse</div>
+      <div class="nav-item active" onclick="navTo('overview')" id="nav-overview">
+        <span class="nav-icon">📊</span>Vue d'ensemble
+      </div>
+      <div class="nav-item" onclick="navTo('bdd')" id="nav-bdd">
+        <span class="nav-icon">👥</span>Base de données
+      </div>
+      <div class="nav-item" onclick="navTo('team')" id="nav-team">
+        <span class="nav-icon">⚽</span>Mon équipe
+      </div>
+      <div class="nav-item" onclick="navTo('compare')" id="nav-compare">
+        <span class="nav-icon">⚖️</span>Comparer
+      </div>
+      <div class="nav-item" onclick="navTo('tierlist')" id="nav-tierlist">
+        <span class="nav-icon">🏆</span>Tier List
+      </div>
+
+      <div class="nav-section">Tactique</div>
+      <div class="nav-item" onclick="navTo('formations')" id="nav-formations">
+        <span class="nav-icon">🗺️</span>Formations
+      </div>
+      <div class="nav-item" onclick="navTo('builder')" id="nav-builder">
+        <span class="nav-icon">🛠️</span>Builder
+      </div>
+      <div class="nav-item" onclick="navTo('recomm')" id="nav-recomm">
+        <span class="nav-icon">💡</span>Recommandations
+      </div>
+
+      <div class="nav-section">Suivi</div>
+      <div class="nav-item" onclick="navTo('perf')" id="nav-perf">
+        <span class="nav-icon">📈</span>Performances
+      </div>
+      <div class="nav-item" onclick="navTo('history')" id="nav-history">
+        <span class="nav-icon">🕐</span>Historique stats
+      </div>
+      <div class="nav-item" onclick="navTo('match')" id="nav-match">
+        <span class="nav-icon">🎮</span>Saisie match
+      </div>
+
+      <div class="nav-section">Données</div>
+      <div class="nav-item" onclick="navTo('import')" id="nav-import">
+        <span class="nav-icon">📥</span>Import Save
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-chip" onclick="window.location.href='index.html'">
+        <div class="user-chip-avatar" id="sidebarAvatar">?</div>
+        <span class="user-chip-name" id="sidebarName">Joueur</span>
+        <span class="user-chip-action">↩</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Topbar (mobile) -->
+    <div class="topbar">
+      <button class="topbar-menu-btn" onclick="toggleSidebar()">☰</button>
+      <span class="topbar-title" id="topbarTitle">Vue d'ensemble</span>
+      <span class="topbar-game" id="topbarGame">IE2</span>
+    </div>
+
+    <!-- Content -->
+    <div class="content" id="content">
+
+      <!-- ── OVERVIEW ── -->
+      <div class="page active" id="page-overview">
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--font-display);font-size:clamp(24px,4vw,36px);letter-spacing:.04em;margin-bottom:4px;" id="overviewTitle">VUE D'ENSEMBLE</div>
+          <div style="font-size:13px;color:var(--text-dim);" id="overviewSub">Analyse de ton équipe</div>
+        </div>
+        <div class="metric-grid" id="overviewMetrics">
+          <div class="metric-card"><div class="metric-label">Joueurs BDD</div><div class="metric-value" id="m-total" style="color:var(--accent)">0</div></div>
+          <div class="metric-card"><div class="metric-label">Moyenne BDD</div><div class="metric-value" id="m-avg">—</div></div>
+          <div class="metric-card"><div class="metric-label">Elite (note ≥8.5)</div><div class="metric-value" id="m-elite" style="color:var(--green)">0</div></div>
+          <div class="metric-card"><div class="metric-label">À sauter</div><div class="metric-value" id="m-saute" style="color:var(--red)">0</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="card">
+            <div class="card-title">Répartition par poste</div>
+            <div style="position:relative;height:200px;"><canvas id="overviewPieChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Top 5 joueurs</div>
+            <div id="overviewTop5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BDD ── -->
+      <div class="page" id="page-bdd">
+        <div style="font-family:var(--font-display);font-size:28px;letter-spacing:.04em;margin-bottom:16px;">BASE DE DONNÉES</div>
+        <div class="filters-bar">
+          <input class="search-input" type="text" id="bddSearch" placeholder="Rechercher un joueur..." oninput="renderBDD()">
+          <select class="filter-select" id="bddPoste" onchange="renderBDD()">
+            <option value="">Tous postes</option>
+            <option>GK</option><option>DF</option><option>MF</option><option>FW</option><option>ST</option>
+          </select>
+          <select class="filter-select" id="bddSort" onchange="renderBDD()">
+            <option value="avg">Trier: Note</option>
+            <option value="Kick">Kick</option><option value="Body">Body</option>
+            <option value="Control">Control</option><option value="Speed">Speed</option>
+          </select>
+          <button class="btn btn-primary" onclick="navTo('import')">+ Import</button>
+          <span id="bddCount" style="font-size:12px;color:var(--text-dim);margin-left:auto;"></span>
+        </div>
+        <div class="player-grid" id="bddGrid"></div>
+      </div>
+
+      <!-- ── TEAM ── -->
+      <div class="page" id="page-team">
+        <div style="font-family:var(--font-display);font-size:28px;letter-spacing:.04em;margin-bottom:16px;">MON ÉQUIPE</div>
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;" id="teamLayout">
+          <div>
+            <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;">
+              <select class="filter-select" id="teamFormation" onchange="renderTeam()" style="min-width:200px;"></select>
+              <span id="teamSchemaTag" style="font-size:11px;padding:3px 10px;border-radius:20px;background:var(--surface2);color:var(--text-dim);border:1px solid var(--border);"></span>
+              <div style="flex:1"></div>
+              <button class="btn" onclick="setTeamMode('base')" id="btnBase">Equipe de base</button>
+              <button class="btn btn-primary" onclick="setTeamMode('optimal')" id="btnOpt">Meilleure équipe</button>
+            </div>
+            <div id="teamScoreBar" style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:12px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--text-dim);">Chargement...</div>
+            <div class="field-wrap" style="height:420px;">
+              <svg class="field-svg" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="284" height="404" rx="4" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+                <line x1="8" y1="220" x2="292" y2="220" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+                <circle cx="150" cy="220" r="40" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+                <rect x="72" y="8" width="156" height="56" rx="2" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+                <rect x="72" y="356" width="156" height="56" rx="2" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+              </svg>
+              <div class="field-slots" id="teamFieldSlots" style="height:420px;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="sub-tabs" style="margin-bottom:12px;">
+              <button class="sub-tab active" onclick="switchTeamPanel('roster')" id="tp-roster">Effectif</button>
+              <button class="sub-tab" onclick="switchTeamPanel('radar')" id="tp-radar">Radar</button>
+              <button class="sub-tab" onclick="switchTeamPanel('bench')" id="tp-bench">Banc</button>
+            </div>
+            <div id="teamPanel-roster" style="overflow-y:auto;max-height:480px;">
+              <table class="data-table"><thead><tr><th>Joueur</th><th>Moy.</th><th>Note</th></tr></thead><tbody id="teamRosterBody"></tbody></table>
+            </div>
+            <div id="teamPanel-radar" style="display:none;"><div class="radar-wrap"><canvas id="teamRadar"></canvas></div></div>
+            <div id="teamPanel-bench" style="display:none;"><div id="teamBenchContent"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── COMPARE ── -->
+      <div class="page" id="page-compare">
+        <div style="font-family:var(--font-display);font-size:28px;letter-spacing:.04em;margin-bottom:16px;">COMPARER</div>
+        <div class="cmp-grid">
+          <div class="cmp-drop" id="cmpDrop1">
+            <button class="cmp-trigger" id="cmpTrigger1" onclick="toggleCmpDrop(1,event)">
+              <div class="cmp-avatar" id="cmpAvatar1" style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim,#1e3a5a);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;">?</div>
+              <div style="flex:1;min-width:0;"><div id="cmpName1" style="font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Joueur 1</div><div id="cmpMeta1" style="font-size:10px;color:var(--text-dim);">—</div></div>
+              <span class="cmp-arrow">▾</span>
+            </button>
+            <div class="cmp-panel" id="cmpPanel1">
+              <div class="cmp-search"><input type="text" placeholder="Rechercher..." id="cmpSearch1" oninput="renderCmpList(1,this.value)" autocomplete="off"></div>
+              <div class="cmp-list" id="cmpList1"></div>
+            </div>
+          </div>
+          <div class="cmp-vs" style="text-align:center;font-size:14px;font-weight:600;color:var(--text-dim);">VS</div>
+          <div class="cmp-drop" id="cmpDrop2">
+            <button class="cmp-trigger" id="cmpTrigger2" onclick="toggleCmpDrop(2,event)">
+              <div class="cmp-avatar" id="cmpAvatar2" style="width:28px;height:28px;border-radius:50%;background:rgba(255,50,50,.15);color:#ff5050;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;">?</div>
+              <div style="flex:1;min-width:0;"><div id="cmpName2" style="font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Joueur 2</div><div id="cmpMeta2" style="font-size:10px;color:var(--text-dim);">—</div></div>
+              <span class="cmp-arrow">▾</span>
+            </button>
+            <div class="cmp-panel" id="cmpPanel2">
+              <div class="cmp-search"><input type="text" placeholder="Rechercher..." id="cmpSearch2" oninput="renderCmpList(2,this.value)" autocomplete="off"></div>
+              <div class="cmp-list" id="cmpList2"></div>
+            </div>
+          </div>
+        </div>
+        <div id="cmpHeader" style="display:grid;grid-template-columns:1fr 48px 1fr;gap:16px;margin-bottom:16px;"></div>
+        <div class="card" style="margin-bottom:16px;"><div class="card-title">Radar comparatif</div><div class="radar-wrap"><canvas id="cmpRadar"></canvas></div></div>
+        <div class="card" style="margin-bottom:16px;"><div class="card-title">Stats détaillées</div><div id="cmpBars"></div></div>
+        <div id="cmpVerdict"></div>
+      </div>
+
+      <!-- ── TIER LIST ── -->
+      <div class="page" id="page-tierlist">
+        <div style="font-family:var(--font-display);font-size:28px;letter-spacing:.04em;margin-bottom:8px;">TIER LIST</div>
+        <div style="font-size:13px;color:var(--text-dim);margin-bottom:16px;">Classement automatique basé sur les notes par poste natif</div>
+        <div class="filters-bar">
+          <select class="filter-select" id="tierPoste" onchange="renderTierList()">
+            <option value="">Tous postes</option><option>GK</option><option>DF</option><option>MF</option><option>FW</option><option>ST</option>
+          </select>
+        </div>
+        <div id="tierListContent"></div>
+      </div>
+
+      <!-- ── FORMATIONS ── -->
+      <div class="page" id="page-formations">
+        <div style="font-family:var(--font-display);font-size:28px;letter-spacing:.04em;margin-bottom:16px;">ANALYSE DES FORMATIONS</div>
+        <div class="filters-bar">
+          <select class="filter-select" id="formationPicker" onchange="renderFormationAnalysis()">
+          </select>
+        </div>
+        <div class="formation-grid" id="formationAnalysisContent"></div>
+      </div>
+
+      <!-- ── BUILDER ── -->
+      <div class="page" id="page-builder">
+        <div style="font-family:var(--font-display);font-size:28px;letter-spacing:.04em;margin-bottom:16px;">BUILDER D'ÉQUIPE</div>
+        <div style="display:grid;grid-template-columns:300px 1fr;gap:16px;" id="builderLayout">
+          <div>
+            <input class="search-input" type="text" id="builderSearch" placeholder="Rechercher..." oninput="renderBuilderPool()" style="width:100%;margin-bottom:8px;">
+            <div id="builderPool" style="display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 250px);overflow-y:auto;"></div>
+          </div>
+          <div>
+            <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;">
+              <select class="filter-select" id="builderFormation" onchange="onBuilderFormationChange()" style="min-width:200px;"></select>
+              <div style="flex:1"></div>
+              <button class="btn" onclick="clearBuilder()">Vider</button>
+              <button class="btn btn-primary" onclick="autoFillBuilder()">Auto-compléter</button>
+            </div>
+            <div id="builderScore" style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:12px;font-size:13px;color:var(--text-dim);">En attente...</div>
+            <div class="field-wrap" style="height:420px;">
+              <svg class="field-svg" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="284" height="404" rx="4" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+                <line x1="8" y1="220" x2="292" y2="220" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+                <circle cx="150" cy="220" r="40" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+              </svg>
+              <div class="field-slots" id="builderFieldSlots" style="height:420px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RECOMMANDATIONS ── -->
+      <div class="page" id="page-recomm">
+        <div style="font-family:var(--font-display);font-size:28px;letter-spacing:.04em;margin-bottom:8px;">RECOMMANDATIONS</div>
+        <div style="font-size:13px;color:var(--text-dim);margin-bottom:20px;">Meilleurs joueurs disponibles par rôle dans ta BDD</div>
+        <div id="recommContent"></div>
+      </div>
+
+      <!-- ── PERFS ── -->
+      <div class="page" id="page-perf">
+        <div style="font-family:var(--font-display);font-size:28px;letter-spacing:.04em;margin-bottom:16px;">PERFORMANCES</div>
+        <div class="metric-grid">
+          <div class="metric-card"><div class="metric-label">Buts totaux</div><div class="metric-value" id="perfButs" style="color:var(--accent)">—</div></div>
+          <div class="metric-card"><div class="metric-label">Passes déc.</div><div class="metric-value" id="perfPasses" style="color:var(--green)">—</div></div>
+          <div class="metric-card"><div class="metric-label">Occasions</div><div class="metric-value" id="perfOcc">—</div></div>
+          <div class="metric-card"><div class="metric-label">Note moy.</div><div class="metric-value" id="perfNote">—</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Performances individuelles</div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>Joueur</th><th>Poste</th><th>Buts</th><th>Passes D.</th><th>Occ.</th><th>Note stats</th></tr></thead>
+              <tbody id="perfBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── HISTORY ── -->
+      <div class="page" id="page-history">
+        <div style="font-family:var(--font-display);font-size:28px;letter-spacing:.04em;margin-bottom:8px;">HISTORIQUE DES STATS</div>
+        <div style="font-size:13px;color:var(--text-dim);margin-bottom:16px;">Suivi de la progression de tes joueurs dans le temps</div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <div class="card-title" style="margin-bottom:0;">Ajouter une entrée</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">Joueur</div>
+              <select class="filter-select" id="histPlayer" style="width:100%;height:36px;"></select>
+            </div>
+            <div>
+              <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">Date</div>
+              <input type="date" class="search-input" id="histDate" style="height:36px;">
+            </div>
+            <button class="btn btn-primary" onclick="addHistoryEntry()" style="height:36px;">Enregistrer</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Évolution des stats</div>
+          <div style="margin-bottom:12px;">
+            <select class="filter-select" id="histViewPlayer" onchange="renderHistoryChart()">
+              <option value="">Sélectionner un joueur...</option>
+            </select>
+          </div>
+          <div class="history-chart-wrap"><canvas id="historyChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Entrées enregistrées</div>
+          <div id="historyList" style="max-height:300px;overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- ── MATCH ── -->
+      <div class="page" id="page-match">
+        <div style="font-family:var(--font-display);font-size:28px;letter-spacing:.04em;margin-bottom:16px;">SAISIE MATCH</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" id="matchLayout">
+          <div class="card">
+            <div class="card-title">Résultat</div>
+            <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:16px;">
+              <div style="text-align:center;">
+                <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">Mon équipe</div>
+                <input type="number" id="matchScore1" value="0" min="0" style="width:60px;height:48px;text-align:center;font-size:22px;font-weight:600;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);">
+              </div>
+              <div style="font-size:18px;font-weight:600;color:var(--text-dim);">—</div>
+              <div style="text-align:center;">
+                <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">Adversaire</div>
+                <input type="number" id="matchScore2" value="0" min="0" style="width:60px;height:48px;text-align:center;font-size:22px;font-weight:600;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);">
+              </div>
+            </div>
+            <div style="margin-bottom:8px;"><input class="search-input" type="text" id="matchOpponent" placeholder="Adversaire..." style="width:100%;height:36px;"></div>
+            <button class="btn btn-primary" onclick="saveMatch()" style="width:100%;">Enregistrer le match</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Événements</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;" id="matchEventBtns">
+              <button class="btn" onclick="addEvent('⚽','But')">⚽ But</button>
+              <button class="btn" onclick="addEvent('🎯','Passe D.')">🎯 Passe D.</button>
+              <button class="btn" onclick="addEvent('💫','Occasion')">💫 Occasion</button>
+              <button class="btn" onclick="addEvent('🧤','Arrêt')">🧤 Arrêt</button>
+              <button class="btn" onclick="addEvent('⚠️','Faute')">⚠️ Faute</button>
+              <button class="btn" onclick="addEvent('🔄','Subst.')">🔄 Subst.</button>
+            </div>
+            <div id="matchEvents" style="margin-top:12px;max-height:200px;overflow-y:auto;"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:0;">
+          <div class="card-title">Historique des matchs</div>
+          <div id="matchHistory"></div>
+        </div>
+      </div>
+
+      <!-- ── IMPORT ── -->
+      <div class="page" id="page-import">
+        <div style="font-family:var(--font-display);font-size:28px;letter-spacing:.04em;margin-bottom:16px;">IMPORT SAVE</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" id="importLayout">
+          <div>
+            <div class="card">
+              <div class="card-title">Importer un fichier JSON</div>
+              <div style="font-size:12px;color:var(--text-dim);margin-bottom:12px;line-height:1.6;">
+                Importe le fichier généré par le script Python <code style="background:var(--surface2);padding:1px 6px;border-radius:4px;">ie_melonds_sync.py</code> ou un export manuel.
+              </div>
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <label class="btn btn-primary" style="cursor:pointer;">
+                  📂 Ouvrir JSON
+                  <input type="file" accept=".json" onchange="loadJsonFile(event)" style="display:none;">
+                </label>
+                <button class="btn" onclick="clearImport()">Effacer</button>
+              </div>
+              <textarea id="jsonPaste" placeholder='Ou colle le JSON ici...' style="width:100%;height:100px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;padding:8px;resize:vertical;" oninput="parseJsonImport()"></textarea>
+              <div id="importStatus" style="font-size:12px;margin-top:6px;color:var(--text-dim);">En attente...</div>
+            </div>
+            <div class="card" id="importPreview" style="display:none;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <div class="card-title" style="margin-bottom:0;">Aperçu <span id="importCount" style="color:var(--text-dim);font-weight:400;"></span></div>
+                <button class="btn btn-primary" onclick="applyImport()">Ajouter à la BDD</button>
+              </div>
+              <div id="importList" style="max-height:240px;overflow-y:auto;"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Saisie manuelle</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+              <div>
+                <div style="font-size:11px;color:var(--text-dim);margin-bottom:3px;">Nom</div>
+                <input class="search-input" type="text" id="manualName" placeholder="Nom du joueur" style="height:34px;width:100%;">
+              </div>
+              <div>
+                <div style="font-size:11px;color:var(--text-dim);margin-bottom:3px;">Poste</div>
+                <select class="filter-select" id="manualPoste" style="width:100%;height:34px;">
+                  <option>GK</option><option>DF</option><option selected>MF</option><option>FW</option><option>ST</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;">
+              <div><div style="font-size:9px;color:var(--text-dim);text-align:center;margin-bottom:2px">Kick</div><input type="number" id="msKick" min="1" max="99" value="50" style="width:100%;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;text-align:center;height:32px;"></div>
+              <div><div style="font-size:9px;color:var(--text-dim);text-align:center;margin-bottom:2px">Body</div><input type="number" id="msBody" min="1" max="99" value="50" style="width:100%;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;text-align:center;height:32px;"></div>
+              <div><div style="font-size:9px;color:var(--text-dim);text-align:center;margin-bottom:2px">Control</div><input type="number" id="msControl" min="1" max="99" value="50" style="width:100%;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;text-align:center;height:32px;"></div>
+              <div><div style="font-size:9px;color:var(--text-dim);text-align:center;margin-bottom:2px">Guard</div><input type="number" id="msGuard" min="1" max="99" value="50" style="width:100%;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;text-align:center;height:32px;"></div>
+              <div><div style="font-size:9px;color:var(--text-dim);text-align:center;margin-bottom:2px">Speed</div><input type="number" id="msSpeed" min="1" max="99" value="50" style="width:100%;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;text-align:center;height:32px;"></div>
+              <div><div style="font-size:9px;color:var(--text-dim);text-align:center;margin-bottom:2px">Stamina</div><input type="number" id="msStamina" min="1" max="99" value="50" style="width:100%;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;text-align:center;height:32px;"></div>
+              <div><div style="font-size:9px;color:var(--text-dim);text-align:center;margin-bottom:2px">Guts</div><input type="number" id="msGuts" min="1" max="99" value="50" style="width:100%;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;text-align:center;height:32px;"></div>
+            </div>
+            <button class="btn btn-primary" onclick="addManualPlayer()" style="width:100%;">Ajouter le joueur</button>
+            <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:14px;">
+              <div class="card-title">Actions BDD</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn" onclick="exportBDD()">📤 Exporter BDD</button>
+                <button class="btn" onclick="clearBDD()" style="color:var(--red);border-color:rgba(255,50,50,.3);">🗑️ Vider BDD</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app-layout -->
+
+<!-- Player Modal -->
+<div class="modal-overlay" id="playerModal">
+  <div class="modal">
+    <div class="modal-band" id="playerModalBand">
+      <button class="modal-close" onclick="closePlayerModal()">✕</button>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div id="pmAvatar" style="width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;flex-shrink:0;"></div>
+        <div>
+          <div id="pmName" style="font-size:20px;font-weight:600;color:#fff;"></div>
+          <div id="pmMeta" style="font-size:12px;color:rgba(255,255,255,.6);margin-top:2px;"></div>
+        </div>
+        <div id="pmNote" style="margin-left:auto;"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <div class="card-title">Stats</div>
+          <div id="pmStats"></div>
+        </div>
+        <div>
+          <div class="card-title">Radar</div>
+          <div style="position:relative;height:200px;"><canvas id="pmRadar"></canvas></div>
+        </div>
+      </div>
+      <div id="pmAnalysis" style="margin-top:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════
+//  INAZUMA DASHBOARD — app.js
+// ════════════════════════════════════════════════════════════
+
+// ── CONSTANTS ────────────────────────────────────────────────
+const STATS = ['Kick','Body','Control','Guard','Speed','Stamina','Guts'];
+const STAT_COLORS = {Kick:'#E24B4A',Body:'#1e8fff',Control:'#2ec864',Guard:'#9b6dff',Speed:'#ff9f1a',Stamina:'#d4537e',Guts:'#6fa832'};
+const NATIVE_ROLE = {GK:'GK',DF:'DF_C',MF:'MF_B',FW:'FW',ST:'ST'};
+const ROLE_META = {
+  GK:{label:'GK',fieldRow:'GK',color:'#ff9f1a'},
+  DF_C:{label:'DC',fieldRow:'DF',color:'#1e8fff'},LR:{label:'LR',fieldRow:'DF',color:'#1e8fff'},LG:{label:'LG',fieldRow:'DF',color:'#1e8fff'},
+  MF_D:{label:'MDef',fieldRow:'MF',color:'#2ec864'},MF_B:{label:'MB',fieldRow:'MF',color:'#2ec864'},
+  FW:{label:'ATT',fieldRow:'FW',color:'#E24B4A'},ST:{label:'BU',fieldRow:'FW',color:'#E24B4A'}
+};
+const SCHEMA_ROLES = {
+  '4-4-2':[['GK',1],['LG',1],['DF_C',2],['LR',1],['MF_D',2],['MF_B',2],['ST',2]],
+  '4-3-3':[['GK',1],['LG',1],['DF_C',2],['LR',1],['MF_D',1],['MF_B',2],['FW',2],['ST',1]],
+  '3-5-2':[['GK',1],['DF_C',3],['MF_D',2],['MF_B',3],['ST',2]],
+  '3-4-3':[['GK',1],['DF_C',3],['MF_D',2],['MF_B',2],['FW',2],['ST',1]],
+  '5-4-1':[['GK',1],['LG',1],['DF_C',3],['LR',1],['MF_D',2],['MF_B',2],['ST',1]],
+  '4-5-1':[['GK',1],['LG',1],['DF_C',2],['LR',1],['MF_D',2],['MF_B',3],['ST',1]],
+  '4-3-2-1':[['GK',1],['LG',1],['DF_C',2],['LR',1],['MF_D',1],['MF_B',2],['FW',2],['ST',1]],
+};
+const FORMATIONS = [
+  {nom:'Basique',schema:'4-4-2',info:'Formation équilibrée standard.'},
+  {nom:'F-Ghost Dance',equipe:'Occulte',schema:'4-5-1',info:'Impeccable en attaque et en défense.'},
+  {nom:'F-Wild Park',equipe:'Wild',schema:'3-4-3',info:'3-4-3 offensif avec 3 défenseurs plats.'},
+  {nom:'F-442 Grid',equipe:'Brainwashing',schema:'4-4-2',info:'4-4-2 axé sur les mouvements systématiques.'},
+  {nom:'F-Phalanx',schema:'5-4-1',info:'5-4-1 concentré sur le centre, très défensif.'},
+  {nom:'F-Butterfly',schema:'4-3-3',info:'4-3-3 utilisant les ailes, latéraux en overlap.'},
+];
+const GAME_CONFIG = {
+  ie1:{name:'IE1',full:'Inazuma Eleven 1',icon:'🔥',color:'#ff6b1a',theme:'game-ie1'},
+  ie2:{name:'IE2',full:'Inazuma Eleven 2',icon:'⚡',color:'#1e8fff',theme:'game-ie2'},
+  ie3:{name:'IE3',full:'Inazuma Eleven 3',icon:'🌍',color:'#2ec864',theme:'game-ie3'},
+  go:{name:'GO',full:'Inazuma Eleven GO',icon:'⭐',color:'#c864ff',theme:'game-go'},
+  romhack:{name:'ROM',full:'ROM Hacks / Custom',icon:'💀',color:'#ff3232',theme:'game-romhack'},
+};
+const TIER_THRESHOLDS = [{label:'S',min:9,bg:'#1a1010',border:'#E24B4A',color:'#E24B4A'},{label:'A',min:8,bg:'#101a10',border:'#2ec864',color:'#2ec864'},{label:'B',min:7,bg:'#10131a',border:'#1e8fff',color:'#1e8fff'},{label:'C',min:6,bg:'#1a1510',border:'#ff9f1a',color:'#ff9f1a'},{label:'D',min:0,bg:'#141414',border:'#5a5a5a',color:'#5a5a5a'}];
+
+// ── STATE ─────────────────────────────────────────────────────
+let GAME_ID = 'ie2';
+let BDD = [];
+let perfData = {};
+let matchHistory = [];
+let historyData = {};
+let builderSlots = {};
+let builderSchema = '4-4-2';
+let teamMode = 'optimal';
+let activeTeamPanel = 'roster';
+let cmpSelected = [null, null];
+let cmpRadarInst = null;
+let pmRadarInst = null;
+let histChartInst = null;
+let currentMatchEvents = [];
+
+// ── HELPERS ───────────────────────────────────────────────────
+function avg(p){return Math.round(STATS.map(s=>+p[s]||0).reduce((a,b)=>a+b,0)/STATS.length*10)/10;}
+function avatarBg(pt){return{GK:'rgba(255,159,26,.2)',DF:'rgba(30,143,255,.2)',MF:'rgba(46,200,100,.2)',FW:'rgba(226,75,74,.2)',ST:'rgba(226,75,74,.2)'}[pt]||'rgba(255,255,255,.1)';}
+function avatarColor(pt){return{GK:'#ff9f1a',DF:'#1e8fff',MF:'#2ec864',FW:'#E24B4A',ST:'#E24B4A'}[pt]||'#aaa';}
+function noteColor(n){return n>=8.5?'#1e8fff':n>=7?'#2ec864':n>=5.5?'#ff9f1a':'#E24B4A';}
+function noteBg(n){return n>=8.5?'rgba(30,143,255,.15)':n>=7?'rgba(46,200,100,.15)':n>=5.5?'rgba(255,159,26,.15)':'rgba(226,75,74,.15)';}
+function noteBadge(n){return`<span class="note-badge" style="background:${noteBg(n)};color:${noteColor(n)}">${n.toFixed(1)}</span>`;}
+function posteColor(pt){return avatarColor(pt);}
+
+function ratePlayer(p,role){
+  const k=+p.Kick||0,b=+p.Body||0,c=+p.Control||0,g=+p.Guard||0,sp=+p.Speed||0,st=+p.Stamina||0,gu=+p.Guts||0;
+  const scores={
+    GK:(g*4+b*2.5+gu*2+sp*1+k*0.5)/10,
+    DF_C:(g*4+b*2.5+sp*2+st*1+k*0.5)/10,
+    LR:(sp*4+g*3+st*2.5+k*1.5+b*0.5)/10,
+    LG:(sp*4+g*3+st*2.5+k*1.5+b*0.5)/10,
+    MF_D:(g*4+c*3+sp*2+st*1)/10,
+    MF_B:(c*4+k*3+sp*2+st*1)/10,
+    FW:(k*4+sp*3+b*2+c*1)/10,
+    ST:(k*4+b*3+gu*2+c*1)/10,
+  };
+  const raw=(scores[role]||scores['MF_B']);
+  return Math.min(10,Math.round(raw/9.5*100)/10);
+}
+function rateNative(p){return ratePlayer(p,NATIVE_ROLE[p.poste||p.Poste]||'MF_B');}
+
+// ── STORAGE ───────────────────────────────────────────────────
+function storageKey(k){return`ie_${GAME_ID}_${k}`;}
+function saveBDD(){try{localStorage.setItem(storageKey('bdd'),JSON.stringify(BDD));}catch(e){}}
+function loadBDD(){try{BDD=JSON.parse(localStorage.getItem(storageKey('bdd'))||'[]');}catch(e){BDD=[];}}
+function savePerfData(){try{localStorage.setItem(storageKey('perf'),JSON.stringify(perfData));}catch(e){}}
+function loadPerfData(){try{perfData=JSON.parse(localStorage.getItem(storageKey('perf'))||'{}');}catch(e){perfData={};}}
+function saveMatchHistory(){try{localStorage.setItem(storageKey('matches'),JSON.stringify(matchHistory));}catch(e){}}
+function loadMatchHistory(){try{matchHistory=JSON.parse(localStorage.getItem(storageKey('matches'))||'[]');}catch(e){matchHistory=[];}}
+function saveHistoryData(){try{localStorage.setItem(storageKey('history'),JSON.stringify(historyData));}catch(e){}}
+function loadHistoryData(){try{historyData=JSON.parse(localStorage.getItem(storageKey('history'))||'{}');}catch(e){historyData={};}}
+
+// ── GAME INIT ─────────────────────────────────────────────────
+function initGame(gameId){
+  GAME_ID = gameId||'ie2';
+  const cfg = GAME_CONFIG[GAME_ID]||GAME_CONFIG.ie2;
+  // Apply theme
+  document.body.className = cfg.theme;
+  document.documentElement.style.setProperty('--accent',cfg.color);
+  document.documentElement.style.setProperty('--accent-dim',cfg.color+'22');
+  // UI
+  document.getElementById('sidebarIcon').textContent = cfg.icon;
+  document.getElementById('gamePillIcon').textContent = cfg.icon;
+  document.getElementById('gamePillName').textContent = cfg.name;
+  document.getElementById('gamePillSub').textContent = cfg.full;
+  document.getElementById('topbarGame').textContent = cfg.name;
+  document.title = `${cfg.full} — Inazuma Dashboard`;
+  // Load data
+  loadBDD(); loadPerfData(); loadMatchHistory(); loadHistoryData();
+  // User
+  try{
+    const u=JSON.parse(localStorage.getItem('ie_user')||'{}');
+    document.getElementById('sidebarAvatar').textContent=u.avatar||'?';
+    document.getElementById('sidebarName').textContent=u.name||'Joueur';
+  }catch(e){}
+  // Init formations select
+  const fSels=['teamFormation','builderFormation','formationPicker'];
+  fSels.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.innerHTML=FORMATIONS.map((f,i)=>`<option value="${i}">${f.nom}${f.equipe?' — '+f.equipe:''}</option>`).join('');
+  });
+  // Init history player select
+  renderHistoryPlayers();
+  renderOverview();
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────
+let currentPage = 'overview';
+function navTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+page);
+  if(pg)pg.classList.add('active');
+  const nv=document.getElementById('nav-'+page);
+  if(nv)nv.classList.add('active');
+  currentPage=page;
+  document.getElementById('topbarTitle').textContent={
+    overview:'Vue d\'ensemble',bdd:'Base de données',team:'Mon équipe',
+    compare:'Comparer',tierlist:'Tier List',formations:'Formations',
+    builder:'Builder',recomm:'Recommandations',perf:'Performances',
+    history:'Historique',match:'Saisie match',import:'Import Save'
+  }[page]||page;
+  closeSidebar();
+  // Lazy render
+  if(page==='overview')renderOverview();
+  if(page==='bdd')renderBDD();
+  if(page==='team')renderTeam();
+  if(page==='compare')initCompare();
+  if(page==='tierlist')renderTierList();
+  if(page==='formations')renderFormationAnalysis();
+  if(page==='builder')renderBuilderPool();
+  if(page==='recomm')renderRecomm();
+  if(page==='perf')renderPerf();
+  if(page==='history')renderHistory();
+  if(page==='match')renderMatchHistory();
+}
+
+// ── SIDEBAR MOBILE ─────────────────────────────────────────────
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+// ── OVERVIEW ──────────────────────────────────────────────────
+let overviewPieInst=null;
+function renderOverview(){
+  const total=BDD.length;
+  const avgVal=total?Math.round(BDD.map(avg).reduce((a,b)=>a+b,0)/total*10)/10:0;
+  const elite=BDD.filter(p=>rateNative(p)>=8.5).length;
+  const saute=BDD.filter(p=>rateNative(p)<5.5).length;
+  document.getElementById('m-total').textContent=total;
+  document.getElementById('m-avg').textContent=total?avgVal:'—';
+  document.getElementById('m-elite').textContent=elite;
+  document.getElementById('m-saute').textContent=saute;
+  // Pie
+  const counts={GK:0,DF:0,MF:0,FW:0,ST:0};
+  BDD.forEach(p=>{const pt=p.poste||'MF';if(counts[pt]!==undefined)counts[pt]++;else counts.MF++;});
+  if(overviewPieInst){overviewPieInst.destroy();overviewPieInst=null;}
+  const ctx=document.getElementById('overviewPieChart');
+  if(ctx&&total){overviewPieInst=new Chart(ctx,{type:'doughnut',data:{labels:Object.keys(counts),datasets:[{data:Object.values(counts),backgroundColor:['#ff9f1a','#1e8fff','#2ec864','#E24B4A','#c864ff'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#7a8a9a',font:{size:11},padding:12,boxWidth:10}}}}});}
+  // Top 5
+  const top5=[...BDD].sort((a,b)=>rateNative(b)-rateNative(a)).slice(0,5);
+  document.getElementById('overviewTop5').innerHTML=top5.map((p,i)=>{
+    const n=rateNative(p);
+    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:12px;color:var(--text-dim);width:16px;">${i+1}</span>
+      <div style="width:30px;height:30px;border-radius:50%;background:${avatarBg(p.poste)};color:${avatarColor(p.poste)};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">${p.name[0]}</div>
+      <div style="flex:1;"><div style="font-size:13px;font-weight:500;">${p.name}</div><div style="font-size:10px;color:var(--text-dim);">${p.poste}</div></div>
+      ${noteBadge(n)}
+    </div>`;
+  }).join('')||'<div style="font-size:13px;color:var(--text-dim);padding:1rem 0;">Aucun joueur dans la BDD.</div>';
+}
+
+// ── BDD ───────────────────────────────────────────────────────
+function renderBDD(){
+  const q=(document.getElementById('bddSearch')?.value||'').toLowerCase();
+  const fp=document.getElementById('bddPoste')?.value||'';
+  const sb=document.getElementById('bddSort')?.value||'avg';
+  let players=[...BDD];
+  if(q)players=players.filter(p=>p.name.toLowerCase().includes(q));
+  if(fp)players=players.filter(p=>p.poste===fp);
+  if(sb==='avg')players.sort((a,b)=>rateNative(b)-rateNative(a));
+  else players.sort((a,b)=>(+b[sb]||0)-(+a[sb]||0));
+  document.getElementById('bddCount').textContent=players.length+' joueur(s)';
+  const grid=document.getElementById('bddGrid');
+  if(!players.length){grid.innerHTML='<div class="card" style="text-align:center;padding:2rem;color:var(--text-dim);">Aucun joueur. Utilise Import Save pour commencer.</div>';return;}
+  grid.innerHTML=players.map(p=>{
+    const n=rateNative(p);const a=avg(p);
+    const bars=STATS.map(s=>`<div class="stat-row"><span class="stat-label">${s}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${+p[s]||0}%;background:${STAT_COLORS[s]}"></div></div><span class="stat-val">${+p[s]||0}</span></div>`).join('');
+    return`<div class="player-card" onclick="openPlayerModal('${p.name.replace(/'/g,"\\'")}')">
+      <div class="pc-header">
+        <div class="pc-avatar" style="background:${avatarBg(p.poste)};color:${avatarColor(p.poste)}">${p.name[0]}</div>
+        <div><div class="pc-name">${p.name}</div><div class="pc-meta">${p.poste} · moy. ${a}</div></div>
+        <div style="margin-left:auto;">${noteBadge(n)}</div>
+      </div>
+      <div class="stat-bars">${bars}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── PLAYER MODAL ──────────────────────────────────────────────
+function openPlayerModal(name){
+  const p=BDD.find(x=>x.name===name); if(!p)return;
+  const role=NATIVE_ROLE[p.poste]||'MF_B';
+  const n=ratePlayer(p,role);
+  const bc=avatarColor(p.poste);
+  document.getElementById('pmAvatar').style.cssText=`background:${avatarBg(p.poste)};color:${bc};width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;`;
+  document.getElementById('pmAvatar').textContent=p.name[0];
+  document.getElementById('playerModalBand').style.background=`linear-gradient(135deg,${bc}33,var(--surface))`;
+  document.getElementById('pmName').textContent=p.name;
+  document.getElementById('pmMeta').textContent=`${p.poste} · Moy. ${avg(p)}`;
+  document.getElementById('pmNote').innerHTML=noteBadge(n);
+  document.getElementById('pmStats').innerHTML=STATS.map(s=>`<div class="stat-row" style="margin-bottom:6px;"><span class="stat-label">${s}</span><div class="stat-bar-bg" style="height:6px;"><div class="stat-bar-fill" style="width:${+p[s]||0}%;background:${STAT_COLORS[s]};height:6px;"></div></div><span class="stat-val">${+p[s]||0}</span></div>`).join('');
+  if(pmRadarInst){pmRadarInst.destroy();pmRadarInst=null;}
+  const ctx=document.getElementById('pmRadar');
+  pmRadarInst=new Chart(ctx,{type:'radar',data:{labels:STATS,datasets:[{label:p.name,data:STATS.map(s=>+p[s]||0),backgroundColor:bc+'30',borderColor:bc,borderWidth:2,pointBackgroundColor:bc,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{min:0,max:99,ticks:{display:false,backdropColor:'transparent'},pointLabels:{color:'#7a8a9a',font:{size:10}},grid:{color:'rgba(255,255,255,.06)'}}},plugins:{legend:{display:false}}}});
+  document.getElementById('playerModal').classList.add('show');
+}
+function closePlayerModal(){document.getElementById('playerModal').classList.remove('show');if(pmRadarInst){pmRadarInst.destroy();pmRadarInst=null;}}
+
+// ── TEAM ──────────────────────────────────────────────────────
+function setTeamMode(m){teamMode=m;renderTeam();}
+function renderTeam(){
+  const fi=+document.getElementById('teamFormation').value;
+  const f=FORMATIONS[fi]||FORMATIONS[0];
+  document.getElementById('teamSchemaTag').textContent='GK+'+f.schema+(f.equipe?' · '+f.equipe:'');
+  const lineup=teamMode==='optimal'?buildOptimalLineup(f.schema):buildBaseLineup();
+  renderScoreBar(lineup,f.schema,'teamScoreBar');
+  renderFieldSlots(lineup,'teamFieldSlots');
+  if(activeTeamPanel==='roster')renderTeamRoster(lineup);
+  else if(activeTeamPanel==='bench')renderBench(lineup);
+}
+function switchTeamPanel(name){
+  activeTeamPanel=name;
+  ['roster','radar','bench'].forEach(p=>{
+    document.getElementById('teamPanel-'+p).style.display=p===name?'':'none';
+    document.getElementById('tp-'+p).classList.toggle('active',p===name);
+  });
+  if(name==='roster')renderTeamRoster(buildOptimalLineup((FORMATIONS[+document.getElementById('teamFormation').value]||FORMATIONS[0]).schema));
+  if(name==='bench')renderBench(buildOptimalLineup((FORMATIONS[+document.getElementById('teamFormation').value]||FORMATIONS[0]).schema));
+}
+function buildBaseLineup(){return BDD.slice(0,11).map(p=>({...p,role:NATIVE_ROLE[p.poste]||'MF_B',isConv:false}));}
+function buildOptimalLineup(schema){
+  const roles=SCHEMA_ROLES[schema]||SCHEMA_ROLES['4-4-2'];
+  const used=new Set();const lineup=[];
+  for(const [role,n] of roles){
+    const cands=[...BDD].filter(p=>!used.has(p.name)).sort((a,b)=>ratePlayer(b,role)-ratePlayer(a,role)).slice(0,n);
+    cands.forEach(p=>{used.add(p.name);lineup.push({...p,role,isConv:(NATIVE_ROLE[p.poste]||'MF_B')!==role});});
+  }
+  return lineup;
+}
+function renderScoreBar(lineup,schema,elId){
+  const el=document.getElementById(elId); if(!el)return;
+  if(!lineup.length){el.textContent='Aucun joueur';return;}
+  const sc=Math.round(lineup.map(p=>ratePlayer(p,p.role)).reduce((a,b)=>a+b,0)/lineup.length*10)/10;
+  const conv=lineup.filter(p=>p.isConv).length;
+  const gc=noteColor(sc);
+  const groups={Def:lineup.filter(p=>p.role.startsWith('DF')||p.role==='GK'),Mid:lineup.filter(p=>p.role.startsWith('MF')),Att:lineup.filter(p=>p.role==='FW'||p.role==='ST')};
+  el.innerHTML=`<div style="font-size:24px;font-weight:600;color:${gc}">${sc}<span style="font-size:12px;color:var(--text-dim)">/10</span></div>`+
+    Object.entries(groups).map(([k,ps])=>{if(!ps.length)return'';const s=Math.round(ps.map(p=>ratePlayer(p,p.role)).reduce((a,b)=>a+b,0)/ps.length*10)/10;return`<div style="text-align:center"><div style="font-size:10px;color:var(--text-dim)">${k}</div><div style="font-size:16px;font-weight:500;color:${noteColor(s)}">${s}</div></div>`;}).join('')+
+    `<div style="text-align:center"><div style="font-size:10px;color:var(--text-dim)">Conv.</div><div style="font-size:16px;font-weight:500;color:${conv>3?'#E24B4A':conv>1?'#ff9f1a':'#2ec864'}">${conv}</div></div>`;
+}
+function renderFieldSlots(lineup,containerId){
+  const cont=document.getElementById(containerId); if(!cont)return;
+  const rowOrder=['GK','DF','MF','FW'];
+  const rows={};
+  for(const p of lineup){const r=ROLE_META[p.role]?.fieldRow||'MF';if(!rows[r])rows[r]=[];rows[r].push(p);}
+  cont.innerHTML=rowOrder.filter(r=>rows[r]).map(r=>`<div class="field-row">${rows[r].map(p=>{
+    const n=ratePlayer(p,p.role);const nc=noteColor(n);const nb=noteBg(n);const baseP=p.role.startsWith('DF')?'DF':p.role.startsWith('MF')?'MF':p.role==='GK'?'GK':'FW';
+    return`<div class="slot" onclick="openPlayerModal('${p.name.replace(/'/g,"\\'")}')">
+      <div class="slot-circle" style="background:${nb};border-color:${nc};">${p.isConv?'<span style="position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#ff9f1a;font-size:7px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">C</span>':''}<span style="font-size:12px;font-weight:600;color:${avatarColor(baseP)}">${p.name[0]}</span></div>
+      <span class="slot-name">${p.name.split(' ')[0]}</span>
+      <span class="slot-note" style="background:${nc}">${n.toFixed(1)}</span>
+    </div>`;
+  }).join('')}</div>`).join('');
+}
+function renderTeamRoster(lineup){
+  document.getElementById('teamRosterBody').innerHTML=lineup.map(p=>{
+    const meta=ROLE_META[p.role]||{label:p.role};const n=ratePlayer(p,p.role);const baseP=p.role.startsWith('DF')?'DF':p.role.startsWith('MF')?'MF':p.role==='GK'?'GK':'FW';
+    return`<tr><td><div style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;padding:1px 6px;border-radius:4px;background:${avatarBg(baseP)};color:${avatarColor(baseP)}">${meta.label}</span><span style="font-weight:500">${p.name}</span>${p.isConv?'<span style="font-size:10px;color:#ff9f1a">(C)</span>':''}</div></td><td style="text-align:center;font-size:12px;font-weight:500">${avg(p)}</td><td style="text-align:center">${noteBadge(n)}</td></tr>`;
+  }).join('');
+}
+function renderBench(lineup){
+  const used=new Set(lineup.map(p=>p.name));
+  const bench=[...BDD].filter(p=>!used.has(p.name)).sort((a,b)=>rateNative(b)-rateNative(a));
+  document.getElementById('teamBenchContent').innerHTML=bench.slice(0,10).map(p=>`<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--radius);background:var(--surface2);margin-bottom:6px;"><div style="width:28px;height:28px;border-radius:50%;background:${avatarBg(p.poste)};color:${avatarColor(p.poste)};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;">${p.name[0]}</div><span style="flex:1;font-size:13px;font-weight:500;">${p.name}</span><span style="font-size:10px;color:var(--text-dim);">${p.poste}</span>${noteBadge(rateNative(p))}</div>`).join('')||'<div style="font-size:13px;color:var(--text-dim);">Tous les joueurs sont dans l\'équipe.</div>';
+}
+
+// ── COMPARE ───────────────────────────────────────────────────
+function initCompare(){
+  if(!cmpSelected[0]&&BDD[0])cmpSelected[0]=BDD[0];
+  if(!cmpSelected[1]&&BDD[1])cmpSelected[1]=BDD[1];
+  renderCmpList(1,'');renderCmpList(2,'');
+  updateCmpTrigger(1);updateCmpTrigger(2);
+  renderCompare();
+}
+function toggleCmpDrop(n,e){
+  e.stopPropagation();
+  const other=n===1?2:1;
+  document.getElementById('cmpPanel'+other).classList.remove('open');
+  document.getElementById('cmpTrigger'+other).classList.remove('open');
+  const panel=document.getElementById('cmpPanel'+n);const trigger=document.getElementById('cmpTrigger'+n);
+  const isOpen=panel.classList.contains('open');
+  if(isOpen){panel.classList.remove('open');trigger.classList.remove('open');}
+  else{panel.classList.add('open');trigger.classList.add('open');const inp=document.getElementById('cmpSearch'+n);if(inp){inp.value='';inp.focus();renderCmpList(n,'');}}
+}
+function renderCmpList(n,q){
+  const list=document.getElementById('cmpList'+n); if(!list)return;
+  const ql=q.toLowerCase();
+  const players=BDD.filter(p=>!ql||p.name.toLowerCase().includes(ql));
+  const postes=['GK','DF','MF','FW','ST'];const groups={};
+  players.forEach(p=>{const pt=p.poste||'MF';if(!groups[pt])groups[pt]=[];groups[pt].push(p);});
+  let html='';
+  postes.forEach(pt=>{
+    if(!groups[pt]?.length)return;
+    groups[pt].sort((a,b)=>rateNative(b)-rateNative(a));
+    html+=`<div class="cmp-group-label">${pt}</div>`;
+    html+=groups[pt].map(p=>{
+      const isSel=cmpSelected[n-1]?.name===p.name;const no=rateNative(p);
+      return`<div class="cmp-item${isSel?' selected':''}" onclick="selectCmpPlayer(${n},'${p.name.replace(/'/g,"\\'")}')">
+        <div class="cmp-avatar" style="background:${avatarBg(p.poste)};color:${avatarColor(p.poste)}">${p.name[0]}</div>
+        <div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:${isSel?'500':'400'}">${p.name}</div><div style="font-size:10px;color:var(--text-dim)">${p.poste} · ${avg(p)}</div></div>
+        ${noteBadge(no)}${isSel?'<span style="color:var(--accent)">✓</span>':''}
+      </div>`;
+    }).join('');
+  });
+  list.innerHTML=html||'<div style="padding:16px;text-align:center;font-size:13px;color:var(--text-dim);">Aucun joueur</div>';
+}
+function selectCmpPlayer(n,name){
+  cmpSelected[n-1]=BDD.find(p=>p.name===name)||null;
+  updateCmpTrigger(n);
+  document.getElementById('cmpPanel'+n).classList.remove('open');
+  document.getElementById('cmpTrigger'+n).classList.remove('open');
+  renderCmpList(1,'');renderCmpList(2,'');
+  renderCompare();
+}
+function updateCmpTrigger(n){
+  const p=cmpSelected[n-1];
+  const nameEl=document.getElementById('cmpName'+n);const metaEl=document.getElementById('cmpMeta'+n);const avEl=document.getElementById('cmpAvatar'+n);
+  if(!p){if(nameEl)nameEl.textContent='Joueur '+n;if(metaEl)metaEl.textContent='—';return;}
+  if(nameEl)nameEl.textContent=p.name;if(metaEl)metaEl.textContent=p.poste+' · moy. '+avg(p);
+  if(avEl){avEl.textContent=p.name[0];avEl.style.background=avatarBg(p.poste);avEl.style.color=avatarColor(p.poste);}
+}
+function renderCompare(){
+  const p1=cmpSelected[0],p2=cmpSelected[1];
+  if(!p1||!p2){document.getElementById('cmpHeader').innerHTML='';document.getElementById('cmpBars').innerHTML='';document.getElementById('cmpVerdict').innerHTML='';return;}
+  const r1=NATIVE_ROLE[p1.poste]||'MF_B',r2=NATIVE_ROLE[p2.poste]||'MF_B';
+  const n1=ratePlayer(p1,r1),n2=ratePlayer(p2,r2);
+  const c1=avatarColor(p1.poste),c2=avatarColor(p2.poste);
+  // Header
+  function hdr(p,n,c){return`<div style="background:var(--surface2);border-radius:var(--radius-lg);padding:14px;border:1px solid var(--border);"><div style="display:flex;align-items:center;gap:10px;"><div style="width:44px;height:44px;border-radius:50%;background:${c}22;border:2px solid ${c};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:${c}">${p.name[0]}</div><div style="flex:1"><div style="font-size:14px;font-weight:600">${p.name}</div><div style="font-size:11px;color:var(--text-dim)">${p.poste} · moy. ${avg(p)}</div></div><div style="font-size:22px;font-weight:700;color:${c}">${n.toFixed(1)}</div></div></div>`;}
+  document.getElementById('cmpHeader').innerHTML=hdr(p1,n1,c1)+'<div style="display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--text-dim)">VS</div>'+hdr(p2,n2,c2);
+  // Radar
+  if(cmpRadarInst){cmpRadarInst.destroy();cmpRadarInst=null;}
+  const rCtx=document.getElementById('cmpRadar');
+  cmpRadarInst=new Chart(rCtx,{type:'radar',data:{labels:STATS,datasets:[{label:p1.name,data:STATS.map(s=>+p1[s]||0),backgroundColor:c1+'25',borderColor:c1,borderWidth:2,pointBackgroundColor:c1,pointRadius:3},{label:p2.name,data:STATS.map(s=>+p2[s]||0),backgroundColor:c2+'25',borderColor:c2,borderWidth:2,pointBackgroundColor:c2,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{min:0,max:99,ticks:{display:false,backdropColor:'transparent'},pointLabels:{color:'#7a8a9a',font:{size:10}},grid:{color:'rgba(255,255,255,.06)'}}},plugins:{legend:{position:'bottom',labels:{color:'#7a8a9a',font:{size:11},boxWidth:10,padding:12}}}}});
+  // Bars
+  document.getElementById('cmpBars').innerHTML=STATS.map(s=>{
+    const v1=+p1[s]||0,v2=+p2[s]||0,w=v1>v2?1:v2>v1?2:0;
+    return`<div class="cmp-bar-row"><div class="cmp-bar-side right"><div class="cmp-bar-bg" style="width:80px;"><div class="cmp-bar-fill" style="float:right;width:${Math.round(v1/99*100)}%;background:${c1};opacity:${w===1?1:.4}"></div></div><span style="font-size:12px;font-weight:${w===1?600:400}">${v1}</span>${w===1?`<span style="color:${c1};font-size:10px">▶</span>`:''}</div><span class="cmp-stat-label">${s}</span><div class="cmp-bar-side"><div class="cmp-bar-bg" style="width:80px;"><div class="cmp-bar-fill" style="width:${Math.round(v2/99*100)}%;background:${c2};opacity:${w===2?1:.4}"></div></div><span style="font-size:12px;font-weight:${w===2?600:400}">${v2}</span>${w===2?`<span style="color:${c2};font-size:10px">◀</span>`:''}</div></div>`;
+  }).join('');
+  // Verdict
+  const diff=Math.abs(n1-n2),better=n1>n2?p1.name:n2>n1?p2.name:null;
+  let v,vc,vb;
+  if(!better||diff<0.3){v='Joueurs équivalents.';vc='#1e8fff';vb='rgba(30,143,255,.1)';}
+  else if(diff<1){v=`${better} légèrement au-dessus (+${diff.toFixed(1)} pts).`;vc='#2ec864';vb='rgba(46,200,100,.1)';}
+  else{v=`${better} nettement supérieur (+${diff.toFixed(1)} pts).`;vc='#ff9f1a';vb='rgba(255,159,26,.1)';}
+  document.getElementById('cmpVerdict').innerHTML=`<div style="padding:12px 16px;border-radius:var(--radius-lg);background:${vb};border:1px solid ${vc}44;"><div style="font-size:11px;font-weight:600;color:${vc};margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em">Verdict</div><div style="font-size:13px;color:${vc}">${v}</div></div>`;
+}
+
+// ── TIER LIST ─────────────────────────────────────────────────
+function renderTierList(){
+  const fp=document.getElementById('tierPoste')?.value||'';
+  let players=[...BDD];
+  if(fp)players=players.filter(p=>p.poste===fp);
+  players.sort((a,b)=>rateNative(b)-rateNative(a));
+  const tiers=TIER_THRESHOLDS.map(t=>({...t,players:[]}));
+  players.forEach(p=>{const n=rateNative(p);const t=tiers.find(t=>n>=t.min)||tiers[tiers.length-1];t.players.push({...p,note:n});});
+  document.getElementById('tierListContent').innerHTML=tiers.map(t=>`
+    <div class="tier-row">
+      <div class="tier-label" style="background:${t.bg};border:2px solid ${t.border};color:${t.color}">${t.label}</div>
+      <div class="tier-slots">
+        ${t.players.map(p=>`<div class="tier-player" style="background:${avatarBg(p.poste)};color:${avatarColor(p.poste)}" onclick="openPlayerModal('${p.name.replace(/'/g,"\\'")}')"><span>${p.name}</span><span style="font-size:10px;opacity:.7"> ${p.note.toFixed(1)}</span></div>`).join('')||'<span style="font-size:12px;color:var(--text-muted)">—</span>'}
+      </div>
+    </div>`).join('');
+}
+
+// ── FORMATION ANALYSIS ────────────────────────────────────────
+function renderFormationAnalysis(){
+  const fi=+document.getElementById('formationPicker')?.value||0;
+  const f=FORMATIONS[fi]||FORMATIONS[0];
+  const lineup=buildOptimalLineup(f.schema);
+  const roles=SCHEMA_ROLES[f.schema]||[];
+  // Calcule scores par zone
+  const def=lineup.filter(p=>['GK','DF_C','LR','LG'].includes(p.role));
+  const mid=lineup.filter(p=>p.role.startsWith('MF'));
+  const att=lineup.filter(p=>['FW','ST'].includes(p.role));
+  function zoneScore(ps){if(!ps.length)return 0;return Math.round(ps.map(p=>ratePlayer(p,p.role)).reduce((a,b)=>a+b,0)/ps.length*10)/10;}
+  const ds=zoneScore(def),ms=zoneScore(mid),as=zoneScore(att);
+  const overall=zoneScore(lineup);
+  const conv=lineup.filter(p=>p.isConv).length;
+  document.getElementById('formationAnalysisContent').innerHTML=`
+    <div>
+      <div class="card">
+        <div class="card-title">Score global — ${f.nom} (${f.schema})</div>
+        <div style="font-size:40px;font-weight:700;color:${noteColor(overall)};margin-bottom:4px;">${overall}<span style="font-size:16px;color:var(--text-dim)">/10</span></div>
+        <div style="font-size:13px;color:var(--text-dim);margin-bottom:16px;">${f.info||''}</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${[['Défense',ds],[' Milieu',ms],['Attaque',as]].map(([k,s])=>`<div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;color:var(--text-dim)">${k}</span><span style="font-size:12px;font-weight:600;color:${noteColor(s)}">${s}/10</span></div><div style="height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;"><div style="width:${s*10}%;height:100%;background:${noteColor(s)};border-radius:4px;"></div></div></div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Reconversions nécessaires</div>
+        <div style="font-size:28px;font-weight:700;color:${conv>3?'#E24B4A':conv>1?'#ff9f1a':'#2ec864'}">${conv}</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:4px;">${conv===0?'Aucune reconversion requise':conv+' joueur(s) hors de leur poste naturel'}</div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-title">Composition optimale</div>
+        <div style="overflow-y:auto;max-height:500px;">
+          ${lineup.map(p=>{const n=ratePlayer(p,p.role);const meta=ROLE_META[p.role]||{label:p.role};const baseP=p.role.startsWith('DF')?'DF':p.role.startsWith('MF')?'MF':p.role==='GK'?'GK':'FW';return`<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--radius);margin-bottom:6px;background:var(--surface2);cursor:pointer;" onclick="openPlayerModal('${p.name.replace(/'/g,"\\'")}')"><span style="font-size:10px;padding:2px 6px;border-radius:4px;background:${avatarBg(baseP)};color:${avatarColor(baseP)}">${meta.label}</span><div style="width:28px;height:28px;border-radius:50%;background:${avatarBg(baseP)};color:${avatarColor(baseP)};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;">${p.name[0]}</div><span style="flex:1;font-size:13px;font-weight:500;">${p.name}</span>${p.isConv?'<span style="font-size:10px;color:#ff9f1a">Conv.</span>':''}${noteBadge(n)}</div>`;}).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── BUILDER ───────────────────────────────────────────────────
+function renderBuilderPool(){
+  const q=(document.getElementById('builderSearch')?.value||'').toLowerCase();
+  const used=new Set(Object.values(builderSlots).filter(Boolean).map(p=>p.name));
+  const pool=BDD.filter(p=>!used.has(p.name)&&(!q||p.name.toLowerCase().includes(q)));
+  document.getElementById('builderPool').innerHTML=pool.map(p=>{
+    const n=rateNative(p);
+    return`<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);cursor:pointer;" onclick="addToBuilder('${p.name.replace(/'/g,"\\'")}')"><div style="width:30px;height:30px;border-radius:50%;background:${avatarBg(p.poste)};color:${avatarColor(p.poste)};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;">${p.name[0]}</div><span style="flex:1;font-size:13px;font-weight:500;">${p.name}</span><span style="font-size:10px;padding:1px 6px;border-radius:4px;background:${avatarBg(p.poste)};color:${avatarColor(p.poste)}">${p.poste}</span>${noteBadge(n)}</div>`;
+  }).join('')||'<div style="font-size:13px;color:var(--text-dim);padding:1rem;">Aucun joueur disponible.</div>';
+}
+function getBuilderSlotList(){
+  const roles=SCHEMA_ROLES[builderSchema]||[];const list=[];
+  for(const [role,n] of roles)for(let i=0;i<n;i++)list.push({key:role+'_'+i,role});
+  return list;
+}
+function onBuilderFormationChange(){
+  const fi=+document.getElementById('builderFormation').value;
+  builderSchema=FORMATIONS[fi]?.schema||'4-4-2';
+  builderSlots={};renderBuilderPool();renderBuilderField();
+}
+function addToBuilder(name){
+  const p=BDD.find(x=>x.name===name); if(!p)return;
+  const slotList=getBuilderSlotList();const first=slotList.find(s=>!builderSlots[s.key]);
+  if(!first){alert('Plus de slots disponibles.');return;}
+  builderSlots[first.key]={...p,role:first.role,isConv:(NATIVE_ROLE[p.poste]||'MF_B')!==first.role};
+  renderBuilderPool();renderBuilderField();
+}
+function removeFromBuilder(key){delete builderSlots[key];renderBuilderPool();renderBuilderField();}
+function clearBuilder(){builderSlots={};renderBuilderPool();renderBuilderField();}
+function autoFillBuilder(){
+  const lineup=buildOptimalLineup(builderSchema);builderSlots={};
+  const sl=getBuilderSlotList();lineup.forEach((p,i)=>{if(sl[i])builderSlots[sl[i].key]={...p,role:sl[i].role,isConv:p.isConv};});
+  renderBuilderPool();renderBuilderField();
+}
+function renderBuilderField(){
+  const sl=getBuilderSlotList();
+  const rows={};sl.forEach(s=>{const fr=ROLE_META[s.role]?.fieldRow||'MF';if(!rows[fr])rows[fr]=[];rows[fr].push(s);});
+  const rowOrder=['GK','DF','MF','FW'];
+  document.getElementById('builderFieldSlots').innerHTML=rowOrder.filter(r=>rows[r]).map(row=>`<div class="field-row">${rows[row].map(s=>{const p=builderSlots[s.key];const meta=ROLE_META[s.role]||{label:s.role};if(p){const n=ratePlayer(p,s.role);const nc=noteColor(n);const nb=noteBg(n);const baseP=p.role.startsWith('DF')?'DF':p.role.startsWith('MF')?'MF':p.role==='GK'?'GK':'FW';return`<div class="slot" onclick="removeFromBuilder('${s.key}')"><div class="slot-circle" style="background:${nb};border-color:${nc};"><span style="font-size:12px;font-weight:600;color:${avatarColor(baseP)}">${p.name[0]}</span></div><span class="slot-name">${p.name.split(' ')[0]}</span><span class="slot-note" style="background:${nc}">${n.toFixed(1)}</span></div>`;}else{return`<div class="slot"><div class="slot-circle" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);border-style:dashed;"><span style="font-size:10px;color:rgba(255,255,255,.4)">${meta.label}</span></div><span class="slot-name" style="color:rgba(255,255,255,.3)">Vide</span></div>`;}}).join('')}</div>`).join('');
+  const lineup=Object.values(builderSlots).filter(Boolean);
+  const sc=lineup.length?Math.round(lineup.map(p=>ratePlayer(p,p.role)).reduce((a,b)=>a+b,0)/lineup.length*10)/10:0;
+  document.getElementById('builderScore').innerHTML=lineup.length?`Score : <strong style="color:${noteColor(sc)}">${sc}/10</strong> · ${lineup.length}/11 joueurs`:'En attente de joueurs...';
+}
+
+// ── RECOMMANDATIONS ───────────────────────────────────────────
+function renderRecomm(){
+  const roles=[{key:'GK',label:'Gardiens'},{key:'DF',label:'Défenseurs'},{key:'MF',label:'Milieux'},{key:'FW',label:'Attaquants'},{key:'ST',label:'Buteurs'}];
+  document.getElementById('recommContent').innerHTML=roles.map(r=>{
+    const players=BDD.filter(p=>p.poste===r.key).sort((a,b)=>rateNative(b)-rateNative(a)).slice(0,5);
+    if(!players.length)return'';
+    return`<div class="card" style="margin-bottom:12px;"><div class="card-title">${r.label}</div>${players.map((p,i)=>{const n=rateNative(p);return`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);" onclick="openPlayerModal('${p.name.replace(/'/g,"\\'")}')"><span style="font-size:12px;color:var(--text-muted);width:18px">${i+1}</span><div style="width:30px;height:30px;border-radius:50%;background:${avatarBg(p.poste)};color:${avatarColor(p.poste)};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">${p.name[0]}</div><span style="flex:1;font-size:13px;font-weight:500;cursor:pointer;">${p.name}</span><span style="font-size:11px;color:var(--text-dim)">moy.${avg(p)}</span>${noteBadge(n)}</div>`;}).join('')}</div>`;
+  }).join('')||'<div class="card" style="text-align:center;padding:2rem;color:var(--text-dim);">Aucun joueur dans la BDD.</div>';
+}
+
+// ── PERFS ─────────────────────────────────────────────────────
+function renderPerf(){
+  let buts=0,passes=0,occ=0,notes=[];
+  const rows=BDD.map(p=>{
+    const perf=perfData[p.name]||{buts:0,passes:0,occ:0};
+    buts+=perf.buts||0;passes+=perf.passes||0;occ+=perf.occ||0;
+    const n=rateNative(p);notes.push(n);
+    return`<tr><td style="font-weight:500">${p.name}</td><td>${p.poste}</td>
+      <td style="text-align:center"><input type="number" min="0" value="${perf.buts||0}" onchange="updatePerf('${p.name.replace(/'/g,"\\'")}','buts',this.value)" style="width:48px;text-align:center;padding:2px;border-radius:4px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;height:28px;"></td>
+      <td style="text-align:center"><input type="number" min="0" value="${perf.passes||0}" onchange="updatePerf('${p.name.replace(/'/g,"\\'")}','passes',this.value)" style="width:48px;text-align:center;padding:2px;border-radius:4px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;height:28px;"></td>
+      <td style="text-align:center"><input type="number" min="0" value="${perf.occ||0}" onchange="updatePerf('${p.name.replace(/'/g,"\\'")}','occ',this.value)" style="width:48px;text-align:center;padding:2px;border-radius:4px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;height:28px;"></td>
+      <td style="text-align:center">${noteBadge(n)}</td></tr>`;
+  });
+  document.getElementById('perfBody').innerHTML=rows.join('')||'<tr><td colspan="6" style="text-align:center;color:var(--text-dim);padding:1rem;">Aucun joueur</td></tr>';
+  const an=notes.length?Math.round(notes.reduce((a,b)=>a+b,0)/notes.length*10)/10:0;
+  ['perfButs','perfPasses','perfOcc','perfNote'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=[buts,passes,occ,an][i]||'—';});
+}
+function updatePerf(name,field,val){
+  if(!perfData[name])perfData[name]={buts:0,passes:0,occ:0};
+  perfData[name][field]=+val||0;savePerfData();
+}
+
+// ── HISTORY ───────────────────────────────────────────────────
+function renderHistoryPlayers(){
+  ['histPlayer','histViewPlayer'].forEach(id=>{
+    const el=document.getElementById(id); if(!el)return;
+    const cur=el.value;
+    el.innerHTML=(id==='histViewPlayer'?'<option value="">Sélectionner...</option>':'')+BDD.map(p=>`<option value="${p.name}" ${p.name===cur?'selected':''}>${p.name}</option>`).join('');
+  });
+}
+function addHistoryEntry(){
+  const player=document.getElementById('histPlayer')?.value;
+  const date=document.getElementById('histDate')?.value||new Date().toISOString().split('T')[0];
+  if(!player)return;
+  const p=BDD.find(x=>x.name===player); if(!p)return;
+  if(!historyData[player])historyData[player]=[];
+  historyData[player].push({date,stats:{...Object.fromEntries(STATS.map(s=>[s,+p[s]||0]))}});
+  historyData[player].sort((a,b)=>a.date.localeCompare(b.date));
+  saveHistoryData();renderHistory();
+}
+function renderHistoryChart(){
+  const player=document.getElementById('histViewPlayer')?.value; if(!player)return;
+  const entries=historyData[player]||[];
+  if(histChartInst){histChartInst.destroy();histChartInst=null;}
+  const ctx=document.getElementById('historyChart'); if(!ctx)return;
+  if(!entries.length){return;}
+  histChartInst=new Chart(ctx,{type:'line',data:{labels:entries.map(e=>e.date),datasets:STATS.map(s=>({label:s,data:entries.map(e=>e.stats[s]||0),borderColor:STAT_COLORS[s],backgroundColor:'transparent',borderWidth:2,pointRadius:3,tension:.3}))},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:99,ticks:{color:'#7a8a9a'},grid:{color:'rgba(255,255,255,.04)'}},x:{ticks:{color:'#7a8a9a'},grid:{color:'rgba(255,255,255,.04)'}}},plugins:{legend:{position:'bottom',labels:{color:'#7a8a9a',font:{size:10},boxWidth:10,padding:10}}}}});
+}
+function renderHistory(){
+  renderHistoryPlayers();
+  renderHistoryChart();
+  const all=[];
+  Object.entries(historyData).forEach(([name,entries])=>entries.forEach(e=>all.push({name,date:e.date,stats:e.stats})));
+  all.sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('historyList').innerHTML=all.slice(0,20).map(e=>{
+    const avgVal=Math.round(STATS.map(s=>e.stats[s]||0).reduce((a,b)=>a+b,0)/STATS.length*10)/10;
+    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:11px;color:var(--text-dim);width:80px;flex-shrink:0;">${e.date}</span><span style="font-weight:500;flex:1;">${e.name}</span><span style="font-size:11px;color:var(--text-dim);">moy. ${avgVal}</span></div>`;
+  }).join('')||'<div style="font-size:13px;color:var(--text-dim);padding:1rem;">Aucune entrée enregistrée.</div>';
+}
+
+// ── MATCH ─────────────────────────────────────────────────────
+function addEvent(icon,label){
+  currentMatchEvents.push({icon,label,time:new Date().toLocaleTimeString('fr',{hour:'2-digit',minute:'2-digit'})});
+  renderMatchEvents();
+}
+function renderMatchEvents(){
+  document.getElementById('matchEvents').innerHTML=currentMatchEvents.slice().reverse().map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;"><span>${e.icon}</span><span style="flex:1">${e.label}</span><span style="color:var(--text-dim)">${e.time}</span></div>`).join('');
+}
+function saveMatch(){
+  const s1=+document.getElementById('matchScore1').value||0;
+  const s2=+document.getElementById('matchScore2').value||0;
+  const opp=document.getElementById('matchOpponent')?.value||'Adversaire';
+  const result=s1>s2?'V':s1<s2?'D':'N';
+  matchHistory.unshift({date:new Date().toLocaleDateString('fr'),score:`${s1}-${s2}`,opponent:opp,result,events:[...currentMatchEvents]});
+  saveMatchHistory();
+  currentMatchEvents=[];renderMatchEvents();renderMatchHistory();
+  document.getElementById('matchScore1').value=0;document.getElementById('matchScore2').value=0;
+  document.getElementById('matchOpponent').value='';
+}
+function renderMatchHistory(){
+  const colors={V:'#2ec864',D:'#E24B4A',N:'#ff9f1a'};
+  document.getElementById('matchHistory').innerHTML=matchHistory.slice(0,10).map(m=>`<div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--radius);background:var(--surface2);margin-bottom:6px;"><span style="font-size:11px;padding:2px 8px;border-radius:6px;background:${colors[m.result]}22;color:${colors[m.result]};font-weight:600;">${m.result}</span><span style="font-size:14px;font-weight:700;font-family:var(--font-display);letter-spacing:.04em;">${m.score}</span><span style="flex:1;font-size:13px;">vs ${m.opponent}</span><span style="font-size:11px;color:var(--text-dim);">${m.date}</span></div>`).join('')||'<div style="font-size:13px;color:var(--text-dim);padding:1rem;">Aucun match enregistré.</div>';
+}
+
+// ── IMPORT ────────────────────────────────────────────────────
+function loadJsonFile(event){
+  const file=event.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{document.getElementById('jsonPaste').value=e.target.result;parseJsonImport();};
+  reader.readAsText(file);
+}
+function clearImport(){document.getElementById('jsonPaste').value='';document.getElementById('importStatus').textContent='En attente...';document.getElementById('importPreview').style.display='none';}
+function parseJsonImport(){
+  const raw=document.getElementById('jsonPaste')?.value||'';
+  try{
+    let data=JSON.parse(raw);if(data&&data.players)data=data.players;
+    if(!Array.isArray(data))throw new Error('Tableau attendu');
+    const valid=data.filter(p=>p.name||p.Joeur);
+    document.getElementById('importStatus').textContent=valid.length+' joueur(s) détecté(s)';
+    document.getElementById('importPreview').style.display=valid.length?'block':'none';
+    document.getElementById('importCount').textContent='('+valid.length+')';
+    document.getElementById('importList').innerHTML=valid.map(p=>{const n=p.name||p.Joeur;const a=Math.round(STATS.map(s=>+(p[s]||0)).reduce((a,b)=>a+b,0)/STATS.length*10)/10;return`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;"><span style="font-weight:500;flex:1">${n}</span><span style="font-size:10px;color:var(--text-dim)">${p.poste||p.Poste||'?'} · moy ${a}</span></div>`;}).join('');
+  }catch(e){document.getElementById('importStatus').textContent='JSON invalide: '+e.message;document.getElementById('importPreview').style.display='none';}
+}
+function applyImport(){
+  try{
+    let data=JSON.parse(document.getElementById('jsonPaste').value);
+    if(data&&data.players)data=data.players;
+    let added=0,updated=0;
+    data.forEach(p=>{
+      const name=p.name||p.Joeur; if(!name)return;
+      const entry={name,poste:p.poste||p.Poste||'MF',...Object.fromEntries(STATS.map(s=>[s,+(p[s]||0)]))};
+      const idx=BDD.findIndex(x=>x.name===name);
+      if(idx>=0){BDD[idx]=entry;updated++;}else{BDD.push(entry);added++;}
+    });
+    saveBDD();renderBDD();renderOverview();
+    alert(`${added} ajouté(s), ${updated} mis à jour.`);
+  }catch(e){alert('Erreur: '+e.message);}
+}
+function addManualPlayer(){
+  const name=document.getElementById('manualName')?.value?.trim(); if(!name){alert('Nom requis.');return;}
+  const poste=document.getElementById('manualPoste')?.value||'MF';
+  const entry={name,poste,...Object.fromEntries(STATS.map(s=>[s,+(document.getElementById('ms'+s)?.value)||0]))};
+  const idx=BDD.findIndex(x=>x.name===name);
+  if(idx>=0)BDD[idx]=entry;else BDD.push(entry);
+  saveBDD();renderBDD();renderOverview();renderHistoryPlayers();
+  document.getElementById('manualName').value='';
+  STATS.forEach(s=>{const el=document.getElementById('ms'+s);if(el)el.value=50;});
+  alert(name+' ajouté !');
+}
+function exportBDD(){
+  const blob=new Blob([JSON.stringify(BDD,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`inazuma_${GAME_ID}_bdd.json`;a.click();
+}
+function clearBDD(){if(!confirm('Vider toute la BDD ?'))return;BDD=[];saveBDD();renderBDD();renderOverview();}
+
+// ── CLOSE DROPDOWNS ON CLICK OUTSIDE ─────────────────────────
+document.addEventListener('click',function(e){
+  [1,2].forEach(n=>{
+    const panel=document.getElementById('cmpPanel'+n);
+    const drop=document.getElementById('cmpDrop'+n);
+    if(panel&&drop&&!drop.contains(e.target)){panel.classList.remove('open');document.getElementById('cmpTrigger'+n)?.classList.remove('open');}
+  });
+});
+
+// ── START ─────────────────────────────────────────────────────
+const params=new URLSearchParams(window.location.search);
+const gameFromUrl=params.get('game');
+const gameFromStorage=localStorage.getItem('ie_selected_game');
+initGame(gameFromUrl||gameFromStorage||'ie2');
+</script>
+</div>
+
+<script>
+// ── ROUTER ──────────────────────────────────────────────────
+function showLanding() {
+  document.getElementById('landingApp').style.display = 'block';
+  document.getElementById('dashboardApp').style.display = 'none';
+  document.title = 'Inazuma Dashboard';
+}
+
+function showDashboard(gameId) {
+  document.getElementById('landingApp').style.display = 'none';
+  document.getElementById('dashboardApp').style.display = 'block';
+  try { localStorage.setItem('ie_selected_game', gameId); } catch(e) {}
+  initGame(gameId);
+  navTo('overview');
+}
+
+// ── INDEX SCRIPT ──
+
+// ── AUTH ──────────────────────────────────────────────────────
+// currentUser managed above
+
+function init() {
+  // Masque le loading
+  setTimeout(function() {
+    document.getElementById('loadingScreen').classList.add('hidden');
+  }, 1600);
+
+  // Vérifie si déjà connecté
+  try {
+    const saved = localStorage.getItem('ie_user');
+    if (saved) {
+      currentUser = JSON.parse(saved);
+      showGameSelector();
+    }
+  } catch(e) {}
+}
+
+function signIn() {
+  const input = document.getElementById('usernameInput');
+  const name = (input ? input.value.trim() : '') || 'Joueur';
+  currentUser = {
+    name: name,
+    email: '',
+    avatar: name[0].toUpperCase(),
+    isGuest: false
+  };
+  saveUser();
+  showGameSelector();
+}
+
+function signInWithGoogle() { signIn(); }
+
+function handleGoogleResponse(response) {
+  // Décode le JWT Google
+  const payload = JSON.parse(atob(response.credential.split('.')[1]));
+  currentUser = {
+    name: payload.name,
+    email: payload.email,
+    avatar: payload.name[0].toUpperCase(),
+    picture: payload.picture,
+    isGuest: false
+  };
+  saveUser();
+  showGameSelector();
+}
+
+function continueAsGuest() {
+  currentUser = {
+    name: 'Invité',
+    email: 'Mode invité',
+    avatar: '👤',
+    isGuest: true
+  };
+  saveUser();
+  showGameSelector();
+}
+
+function saveUser() {
+  try { localStorage.setItem('ie_user', JSON.stringify(currentUser)); } catch(e) {}
+}
+
+function signOut() {
+  currentUser = null;
+  try { localStorage.removeItem('ie_user'); } catch(e) {}
+  document.getElementById('gameSelector').classList.remove('show');
+}
+
+function showGameSelector() {
+  // Met à jour l'UI utilisateur
+  const avatar = document.getElementById('userAvatar');
+  const name = document.getElementById('userName');
+  const email = document.getElementById('userEmail');
+  if (avatar) avatar.textContent = currentUser.avatar || '?';
+  if (name) name.textContent = currentUser.name || 'Joueur';
+  if (email) email.textContent = currentUser.email || '';
+  document.getElementById('gameSelector').classList.add('show');
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────
+function openGame(gameId) {
+  // Sauvegarde le jeu sélectionné et redirige vers le dashboard
+  try { localStorage.setItem('ie_selected_game', gameId); } catch(e) {}
+  // Redirige vers app.html avec le jeu en paramètre
+  showDashboard(gameId);
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+init();
+
+
+// ── APP SCRIPT ──
+// ════════════════════════════════════════════════════════════
+//  INAZUMA DASHBOARD — app.js
+// ════════════════════════════════════════════════════════════
+
+// ── CONSTANTS ────────────────────────────────────────────────
+// STATS already declared
+// STAT_COLORS already declared
+// NATIVE_ROLE already declared
+// ROLE_META already declared
+// SCHEMA_ROLES already declared
+// FORMATIONS already declared
+// GAME_CONFIG already declared
+// TIER_THRESHOLDS already declared
+
+// ── STATE ─────────────────────────────────────────────────────
+// GAME_ID already declared = 'ie2';
+// BDD already declared = [];
+// perfData already declared = {};
+// matchHistory already declared = [];
+// historyData already declared
+// builderSlots already declared
+// builderSchema already declared
+// teamMode already declared
+// activeTeamPanel already declared
+// cmpSelected already declared
+// cmpRadarInst already declared
+// pmRadarInst already declared
+// histChartInst already declared
+// currentMatchEvents already declared
+
+// ── HELPERS ───────────────────────────────────────────────────
+function avg(p){return Math.round(STATS.map(s=>+p[s]||0).reduce((a,b)=>a+b,0)/STATS.length*10)/10;}
+function avatarBg(pt){return{GK:'rgba(255,159,26,.2)',DF:'rgba(30,143,255,.2)',MF:'rgba(46,200,100,.2)',FW:'rgba(226,75,74,.2)',ST:'rgba(226,75,74,.2)'}[pt]||'rgba(255,255,255,.1)';}
+function avatarColor(pt){return{GK:'#ff9f1a',DF:'#1e8fff',MF:'#2ec864',FW:'#E24B4A',ST:'#E24B4A'}[pt]||'#aaa';}
+function noteColor(n){return n>=8.5?'#1e8fff':n>=7?'#2ec864':n>=5.5?'#ff9f1a':'#E24B4A';}
+function noteBg(n){return n>=8.5?'rgba(30,143,255,.15)':n>=7?'rgba(46,200,100,.15)':n>=5.5?'rgba(255,159,26,.15)':'rgba(226,75,74,.15)';}
+function noteBadge(n){return`<span class="note-badge" style="background:${noteBg(n)};color:${noteColor(n)}">${n.toFixed(1)}</span>`;}
+function posteColor(pt){return avatarColor(pt);}
+
+function ratePlayer(p,role){
+  const k=+p.Kick||0,b=+p.Body||0,c=+p.Control||0,g=+p.Guard||0,sp=+p.Speed||0,st=+p.Stamina||0,gu=+p.Guts||0;
+  const scores={
+    GK:(g*4+b*2.5+gu*2+sp*1+k*0.5)/10,
+    DF_C:(g*4+b*2.5+sp*2+st*1+k*0.5)/10,
+    LR:(sp*4+g*3+st*2.5+k*1.5+b*0.5)/10,
+    LG:(sp*4+g*3+st*2.5+k*1.5+b*0.5)/10,
+    MF_D:(g*4+c*3+sp*2+st*1)/10,
+    MF_B:(c*4+k*3+sp*2+st*1)/10,
+    FW:(k*4+sp*3+b*2+c*1)/10,
+    ST:(k*4+b*3+gu*2+c*1)/10,
+  };
+  const raw=(scores[role]||scores['MF_B']);
+  return Math.min(10,Math.round(raw/9.5*100)/10);
+}
+function rateNative(p){return ratePlayer(p,NATIVE_ROLE[p.poste||p.Poste]||'MF_B');}
+
+// ── STORAGE ───────────────────────────────────────────────────
+function storageKey(k){return`ie_${GAME_ID}_${k}`;}
+function saveBDD(){try{localStorage.setItem(storageKey('bdd'),JSON.stringify(BDD));}catch(e){}}
+function loadBDD(){try{BDD=JSON.parse(localStorage.getItem(storageKey('bdd'))||'[]');}catch(e){BDD=[];}}
+function savePerfData(){try{localStorage.setItem(storageKey('perf'),JSON.stringify(perfData));}catch(e){}}
+function loadPerfData(){try{perfData=JSON.parse(localStorage.getItem(storageKey('perf'))||'{}');}catch(e){perfData={};}}
+function saveMatchHistory(){try{localStorage.setItem(storageKey('matches'),JSON.stringify(matchHistory));}catch(e){}}
+function loadMatchHistory(){try{matchHistory=JSON.parse(localStorage.getItem(storageKey('matches'))||'[]');}catch(e){matchHistory=[];}}
+function saveHistoryData(){try{localStorage.setItem(storageKey('history'),JSON.stringify(historyData));}catch(e){}}
+function loadHistoryData(){try{historyData=JSON.parse(localStorage.getItem(storageKey('history'))||'{}');}catch(e){historyData={};}}
+
+// ── GAME INIT ─────────────────────────────────────────────────
+function initGame(gameId){
+  GAME_ID = gameId||'ie2';
+  const cfg = GAME_CONFIG[GAME_ID]||GAME_CONFIG.ie2;
+  // Apply theme
+  document.body.className = cfg.theme;
+  document.documentElement.style.setProperty('--accent',cfg.color);
+  document.documentElement.style.setProperty('--accent-dim',cfg.color+'22');
+  // UI
+  document.getElementById('sidebarIcon').textContent = cfg.icon;
+  document.getElementById('gamePillIcon').textContent = cfg.icon;
+  document.getElementById('gamePillName').textContent = cfg.name;
+  document.getElementById('gamePillSub').textContent = cfg.full;
+  document.getElementById('topbarGame').textContent = cfg.name;
+  document.title = `${cfg.full} — Inazuma Dashboard`;
+  // Load data
+  loadBDD(); loadPerfData(); loadMatchHistory(); loadHistoryData();
+  // User
+  try{
+    const u=JSON.parse(localStorage.getItem('ie_user')||'{}');
+    document.getElementById('sidebarAvatar').textContent=u.avatar||'?';
+    document.getElementById('sidebarName').textContent=u.name||'Joueur';
+  }catch(e){}
+  // Init formations select
+  const fSels=['teamFormation','builderFormation','formationPicker'];
+  fSels.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.innerHTML=FORMATIONS.map((f,i)=>`<option value="${i}">${f.nom}${f.equipe?' — '+f.equipe:''}</option>`).join('');
+  });
+  // Init history player select
+  renderHistoryPlayers();
+  renderOverview();
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────
+// currentPage already declared
+function navTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+page);
+  if(pg)pg.classList.add('active');
+  const nv=document.getElementById('nav-'+page);
+  if(nv)nv.classList.add('active');
+  currentPage=page;
+  document.getElementById('topbarTitle').textContent={
+    overview:'Vue d\'ensemble',bdd:'Base de données',team:'Mon équipe',
+    compare:'Comparer',tierlist:'Tier List',formations:'Formations',
+    builder:'Builder',recomm:'Recommandations',perf:'Performances',
+    history:'Historique',match:'Saisie match',import:'Import Save'
+  }[page]||page;
+  closeSidebar();
+  // Lazy render
+  if(page==='overview')renderOverview();
+  if(page==='bdd')renderBDD();
+  if(page==='team')renderTeam();
+  if(page==='compare')initCompare();
+  if(page==='tierlist')renderTierList();
+  if(page==='formations')renderFormationAnalysis();
+  if(page==='builder')renderBuilderPool();
+  if(page==='recomm')renderRecomm();
+  if(page==='perf')renderPerf();
+  if(page==='history')renderHistory();
+  if(page==='match')renderMatchHistory();
+}
+
+// ── SIDEBAR MOBILE ─────────────────────────────────────────────
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+// ── OVERVIEW ──────────────────────────────────────────────────
+// overviewPieInst already declared
+function renderOverview(){
+  const total=BDD.length;
+  const avgVal=total?Math.round(BDD.map(avg).reduce((a,b)=>a+b,0)/total*10)/10:0;
+  const elite=BDD.filter(p=>rateNative(p)>=8.5).length;
+  const saute=BDD.filter(p=>rateNative(p)<5.5).length;
+  document.getElementById('m-total').textContent=total;
+  document.getElementById('m-avg').textContent=total?avgVal:'—';
+  document.getElementById('m-elite').textContent=elite;
+  document.getElementById('m-saute').textContent=saute;
+  // Pie
+  const counts={GK:0,DF:0,MF:0,FW:0,ST:0};
+  BDD.forEach(p=>{const pt=p.poste||'MF';if(counts[pt]!==undefined)counts[pt]++;else counts.MF++;});
+  if(overviewPieInst){overviewPieInst.destroy();overviewPieInst=null;}
+  const ctx=document.getElementById('overviewPieChart');
+  if(ctx&&total){overviewPieInst=new Chart(ctx,{type:'doughnut',data:{labels:Object.keys(counts),datasets:[{data:Object.values(counts),backgroundColor:['#ff9f1a','#1e8fff','#2ec864','#E24B4A','#c864ff'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#7a8a9a',font:{size:11},padding:12,boxWidth:10}}}}});}
+  // Top 5
+  const top5=[...BDD].sort((a,b)=>rateNative(b)-rateNative(a)).slice(0,5);
+  document.getElementById('overviewTop5').innerHTML=top5.map((p,i)=>{
+    const n=rateNative(p);
+    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:12px;color:var(--text-dim);width:16px;">${i+1}</span>
+      <div style="width:30px;height:30px;border-radius:50%;background:${avatarBg(p.poste)};color:${avatarColor(p.poste)};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">${p.name[0]}</div>
+      <div style="flex:1;"><div style="font-size:13px;font-weight:500;">${p.name}</div><div style="font-size:10px;color:var(--text-dim);">${p.poste}</div></div>
+      ${noteBadge(n)}
+    </div>`;
+  }).join('')||'<div style="font-size:13px;color:var(--text-dim);padding:1rem 0;">Aucun joueur dans la BDD.</div>';
+}
+
+// ── BDD ───────────────────────────────────────────────────────
+function renderBDD(){
+  const q=(document.getElementById('bddSearch')?.value||'').toLowerCase();
+  const fp=document.getElementById('bddPoste')?.value||'';
+  const sb=document.getElementById('bddSort')?.value||'avg';
+  let players=[...BDD];
+  if(q)players=players.filter(p=>p.name.toLowerCase().includes(q));
+  if(fp)players=players.filter(p=>p.poste===fp);
+  if(sb==='avg')players.sort((a,b)=>rateNative(b)-rateNative(a));
+  else players.sort((a,b)=>(+b[sb]||0)-(+a[sb]||0));
+  document.getElementById('bddCount').textContent=players.length+' joueur(s)';
+  const grid=document.getElementById('bddGrid');
+  if(!players.length){grid.innerHTML='<div class="card" style="text-align:center;padding:2rem;color:var(--text-dim);">Aucun joueur. Utilise Import Save pour commencer.</div>';return;}
+  grid.innerHTML=players.map(p=>{
+    const n=rateNative(p);const a=avg(p);
+    const bars=STATS.map(s=>`<div class="stat-row"><span class="stat-label">${s}</span><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${+p[s]||0}%;background:${STAT_COLORS[s]}"></div></div><span class="stat-val">${+p[s]||0}</span></div>`).join('');
+    return`<div class="player-card" onclick="openPlayerModal('${p.name.replace(/'/g,"\\'")}')">
+      <div class="pc-header">
+        <div class="pc-avatar" style="background:${avatarBg(p.poste)};color:${avatarColor(p.poste)}">${p.name[0]}</div>
+        <div><div class="pc-name">${p.name}</div><div class="pc-meta">${p.poste} · moy. ${a}</div></div>
+        <div style="margin-left:auto;">${noteBadge(n)}</div>
+      </div>
+      <div class="stat-bars">${bars}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── PLAYER MODAL ──────────────────────────────────────────────
+function openPlayerModal(name){
+  const p=BDD.find(x=>x.name===name); if(!p)return;
+  const role=NATIVE_ROLE[p.poste]||'MF_B';
+  const n=ratePlayer(p,role);
+  const bc=avatarColor(p.poste);
+  document.getElementById('pmAvatar').style.cssText=`background:${avatarBg(p.poste)};color:${bc};width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;`;
+  document.getElementById('pmAvatar').textContent=p.name[0];
+  document.getElementById('playerModalBand').style.background=`linear-gradient(135deg,${bc}33,var(--surface))`;
+  document.getElementById('pmName').textContent=p.name;
+  document.getElementById('pmMeta').textContent=`${p.poste} · Moy. ${avg(p)}`;
+  document.getElementById('pmNote').innerHTML=noteBadge(n);
+  document.getElementById('pmStats').innerHTML=STATS.map(s=>`<div class="stat-row" style="margin-bottom:6px;"><span class="stat-label">${s}</span><div class="stat-bar-bg" style="height:6px;"><div class="stat-bar-fill" style="width:${+p[s]||0}%;background:${STAT_COLORS[s]};height:6px;"></div></div><span class="stat-val">${+p[s]||0}</span></div>`).join('');
+  if(pmRadarInst){pmRadarInst.destroy();pmRadarInst=null;}
+  const ctx=document.getElementById('pmRadar');
+  pmRadarInst=new Chart(ctx,{type:'radar',data:{labels:STATS,datasets:[{label:p.name,data:STATS.map(s=>+p[s]||0),backgroundColor:bc+'30',borderColor:bc,borderWidth:2,pointBackgroundColor:bc,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{min:0,max:99,ticks:{display:false,backdropColor:'transparent'},pointLabels:{color:'#7a8a9a',font:{size:10}},grid:{color:'rgba(255,255,255,.06)'}}},plugins:{legend:{display:false}}}});
+  document.getElementById('playerModal').classList.add('show');
+}
+function closePlayerModal(){document.getElementById('playerModal').classList.remove('show');if(pmRadarInst){pmRadarInst.destroy();pmRadarInst=null;}}
+
+// ── TEAM ──────────────────────────────────────────────────────
+function setTeamMode(m){teamMode=m;renderTeam();}
+function renderTeam(){
+  const fi=+document.getElementById('teamFormation').value;
+  const f=FORMATIONS[fi]||FORMATIONS[0];
+  document.getElementById('teamSchemaTag').textContent='GK+'+f.schema+(f.equipe?' · '+f.equipe:'');
+  const lineup=teamMode==='optimal'?buildOptimalLineup(f.schema):buildBaseLineup();
+  renderScoreBar(lineup,f.schema,'teamScoreBar');
+  renderFieldSlots(lineup,'teamFieldSlots');
+  if(activeTeamPanel==='roster')renderTeamRoster(lineup);
+  else if(activeTeamPanel==='bench')renderBench(lineup);
+}
+function switchTeamPanel(name){
+  activeTeamPanel=name;
+  ['roster','radar','bench'].forEach(p=>{
+    document.getElementById('teamPanel-'+p).style.display=p===name?'':'none';
+    document.getElementById('tp-'+p).classList.toggle('active',p===name);
+  });
+  if(name==='roster')renderTeamRoster(buildOptimalLineup((FORMATIONS[+document.getElementById('teamFormation').value]||FORMATIONS[0]).schema));
+  if(name==='bench')renderBench(buildOptimalLineup((FORMATIONS[+document.getElementById('teamFormation').value]||FORMATIONS[0]).schema));
+}
+function buildBaseLineup(){return BDD.slice(0,11).map(p=>({...p,role:NATIVE_ROLE[p.poste]||'MF_B',isConv:false}));}
+function buildOptimalLineup(schema){
+  const roles=SCHEMA_ROLES[schema]||SCHEMA_ROLES['4-4-2'];
+  const used=new Set();const lineup=[];
+  for(const [role,n] of roles){
+    const cands=[...BDD].filter(p=>!used.has(p.name)).sort((a,b)=>ratePlayer(b,role)-ratePlayer(a,role)).slice(0,n);
+    cands.forEach(p=>{used.add(p.name);lineup.push({...p,role,isConv:(NATIVE_ROLE[p.poste]||'MF_B')!==role});});
+  }
+  return lineup;
+}
+function renderScoreBar(lineup,schema,elId){
+  const el=document.getElementById(elId); if(!el)return;
+  if(!lineup.length){el.textContent='Aucun joueur';return;}
+  const sc=Math.round(lineup.map(p=>ratePlayer(p,p.role)).reduce((a,b)=>a+b,0)/lineup.length*10)/10;
+  const conv=lineup.filter(p=>p.isConv).length;
+  const gc=noteColor(sc);
+  const groups={Def:lineup.filter(p=>p.role.startsWith('DF')||p.role==='GK'),Mid:lineup.filter(p=>p.role.startsWith('MF')),Att:lineup.filter(p=>p.role==='FW'||p.role==='ST')};
+  el.innerHTML=`<div style="font-size:24px;font-weight:600;color:${gc}">${sc}<span style="font-size:12px;color:var(--text-dim)">/10</span></div>`+
+    Object.entries(groups).map(([k,ps])=>{if(!ps.length)return'';const s=Math.round(ps.map(p=>ratePlayer(p,p.role)).reduce((a,b)=>a+b,0)/ps.length*10)/10;return`<div style="text-align:center"><div style="font-size:10px;color:var(--text-dim)">${k}</div><div style="font-size:16px;font-weight:500;color:${noteColor(s)}">${s}</div></div>`;}).join('')+
+    `<div style="text-align:center"><div style="font-size:10px;color:var(--text-dim)">Conv.</div><div style="font-size:16px;font-weight:500;color:${conv>3?'#E24B4A':conv>1?'#ff9f1a':'#2ec864'}">${conv}</div></div>`;
+}
+function renderFieldSlots(lineup,containerId){
+  const cont=document.getElementById(containerId); if(!cont)return;
+  const rowOrder=['GK','DF','MF','FW'];
+  const rows={};
+  for(const p of lineup){const r=ROLE_META[p.role]?.fieldRow||'MF';if(!rows[r])rows[r]=[];rows[r].push(p);}
+  cont.innerHTML=rowOrder.filter(r=>rows[r]).map(r=>`<div class="field-row">${rows[r].map(p=>{
+    const n=ratePlayer(p,p.role);const nc=noteColor(n);const nb=noteBg(n);const baseP=p.role.startsWith('DF')?'DF':p.role.startsWith('MF')?'MF':p.role==='GK'?'GK':'FW';
+    return`<div class="slot" onclick="openPlayerModal('${p.name.replace(/'/g,"\\'")}')">
+      <div class="slot-circle" style="background:${nb};border-color:${nc};">${p.isConv?'<span style="position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#ff9f1a;font-size:7px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">C</span>':''}<span style="font-size:12px;font-weight:600;color:${avatarColor(baseP)}">${p.name[0]}</span></div>
+      <span class="slot-name">${p.name.split(' ')[0]}</span>
+      <span class="slot-note" style="background:${nc}">${n.toFixed(1)}</span>
+    </div>`;
+  }).join('')}</div>`).join('');
+}
+function renderTeamRoster(lineup){
+  document.getElementById('teamRosterBody').innerHTML=lineup.map(p=>{
+    const meta=ROLE_META[p.role]||{label:p.role};const n=ratePlayer(p,p.role);const baseP=p.role.startsWith('DF')?'DF':p.role.startsWith('MF')?'MF':p.role==='GK'?'GK':'FW';
+    return`<tr><td><div style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;padding:1px 6px;border-radius:4px;background:${avatarBg(baseP)};color:${avatarColor(baseP)}">${meta.label}</span><span style="font-weight:500">${p.name}</span>${p.isConv?'<span style="font-size:10px;color:#ff9f1a">(C)</span>':''}</div></td><td style="text-align:center;font-size:12px;font-weight:500">${avg(p)}</td><td style="text-align:center">${noteBadge(n)}</td></tr>`;
+  }).join('');
+}
+function renderBench(lineup){
+  const used=new Set(lineup.map(p=>p.name));
+  const bench=[...BDD].filter(p=>!used.has(p.name)).sort((a,b)=>rateNative(b)-rateNative(a));
+  document.getElementById('teamBenchContent').innerHTML=bench.slice(0,10).map(p=>`<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--radius);background:var(--surface2);margin-bottom:6px;"><div style="width:28px;height:28px;border-radius:50%;background:${avatarBg(p.poste)};color:${avatarColor(p.poste)};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;">${p.name[0]}</div><span style="flex:1;font-size:13px;font-weight:500;">${p.name}</span><span style="font-size:10px;color:var(--text-dim);">${p.poste}</span>${noteBadge(rateNative(p))}</div>`).join('')||'<div style="font-size:13px;color:var(--text-dim);">Tous les joueurs sont dans l\'équipe.</div>';
+}
+
+// ── COMPARE ───────────────────────────────────────────────────
+function initCompare(){
+  if(!cmpSelected[0]&&BDD[0])cmpSelected[0]=BDD[0];
+  if(!cmpSelected[1]&&BDD[1])cmpSelected[1]=BDD[1];
+  renderCmpList(1,'');renderCmpList(2,'');
+  updateCmpTrigger(1);updateCmpTrigger(2);
+  renderCompare();
+}
+function toggleCmpDrop(n,e){
+  e.stopPropagation();
+  const other=n===1?2:1;
+  document.getElementById('cmpPanel'+other).classList.remove('open');
+  document.getElementById('cmpTrigger'+other).classList.remove('open');
+  const panel=document.getElementById('cmpPanel'+n);const trigger=document.getElementById('cmpTrigger'+n);
+  const isOpen=panel.classList.contains('open');
+  if(isOpen){panel.classList.remove('open');trigger.classList.remove('open');}
+  else{panel.classList.add('open');trigger.classList.add('open');const inp=document.getElementById('cmpSearch'+n);if(inp){inp.value='';inp.focus();renderCmpList(n,'');}}
+}
+function renderCmpList(n,q){
+  const list=document.getElementById('cmpList'+n); if(!list)return;
+  const ql=q.toLowerCase();
+  const players=BDD.filter(p=>!ql||p.name.toLowerCase().includes(ql));
+  const postes=['GK','DF','MF','FW','ST'];const groups={};
+  players.forEach(p=>{const pt=p.poste||'MF';if(!groups[pt])groups[pt]=[];groups[pt].push(p);});
+  let html='';
+  postes.forEach(pt=>{
+    if(!groups[pt]?.length)return;
+    groups[pt].sort((a,b)=>rateNative(b)-rateNative(a));
+    html+=`<div class="cmp-group-label">${pt}</div>`;
+    html+=groups[pt].map(p=>{
+      const isSel=cmpSelected[n-1]?.name===p.name;const no=rateNative(p);
+      return`<div class="cmp-item${isSel?' selected':''}" onclick="selectCmpPlayer(${n},'${p.name.replace(/'/g,"\\'")}')">
+        <div class="cmp-avatar" style="background:${avatarBg(p.poste)};color:${avatarColor(p.poste)}">${p.name[0]}</div>
+        <div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:${isSel?'500':'400'}">${p.name}</div><div style="font-size:10px;color:var(--text-dim)">${p.poste} · ${avg(p)}</div></div>
+        ${noteBadge(no)}${isSel?'<span style="color:var(--accent)">✓</span>':''}
+      </div>`;
+    }).join('');
+  });
+  list.innerHTML=html||'<div style="padding:16px;text-align:center;font-size:13px;color:var(--text-dim);">Aucun joueur</div>';
+}
+function selectCmpPlayer(n,name){
+  cmpSelected[n-1]=BDD.find(p=>p.name===name)||null;
+  updateCmpTrigger(n);
+  document.getElementById('cmpPanel'+n).classList.remove('open');
+  document.getElementById('cmpTrigger'+n).classList.remove('open');
+  renderCmpList(1,'');renderCmpList(2,'');
+  renderCompare();
+}
+function updateCmpTrigger(n){
+  const p=cmpSelected[n-1];
+  const nameEl=document.getElementById('cmpName'+n);const metaEl=document.getElementById('cmpMeta'+n);const avEl=document.getElementById('cmpAvatar'+n);
+  if(!p){if(nameEl)nameEl.textContent='Joueur '+n;if(metaEl)metaEl.textContent='—';return;}
+  if(nameEl)nameEl.textContent=p.name;if(metaEl)metaEl.textContent=p.poste+' · moy. '+avg(p);
+  if(avEl){avEl.textContent=p.name[0];avEl.style.background=avatarBg(p.poste);avEl.style.color=avatarColor(p.poste);}
+}
+function renderCompare(){
+  const p1=cmpSelected[0],p2=cmpSelected[1];
+  if(!p1||!p2){document.getElementById('cmpHeader').innerHTML='';document.getElementById('cmpBars').innerHTML='';document.getElementById('cmpVerdict').innerHTML='';return;}
+  const r1=NATIVE_ROLE[p1.poste]||'MF_B',r2=NATIVE_ROLE[p2.poste]||'MF_B';
+  const n1=ratePlayer(p1,r1),n2=ratePlayer(p2,r2);
+  const c1=avatarColor(p1.poste),c2=avatarColor(p2.poste);
+  // Header
+  function hdr(p,n,c){return`<div style="background:var(--surface2);border-radius:var(--radius-lg);padding:14px;border:1px solid var(--border);"><div style="display:flex;align-items:center;gap:10px;"><div style="width:44px;height:44px;border-radius:50%;background:${c}22;border:2px solid ${c};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:${c}">${p.name[0]}</div><div style="flex:1"><div style="font-size:14px;font-weight:600">${p.name}</div><div style="font-size:11px;color:var(--text-dim)">${p.poste} · moy. ${avg(p)}</div></div><div style="font-size:22px;font-weight:700;color:${c}">${n.toFixed(1)}</div></div></div>`;}
+  document.getElementById('cmpHeader').innerHTML=hdr(p1,n1,c1)+'<div style="display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--text-dim)">VS</div>'+hdr(p2,n2,c2);
+  // Radar
+  if(cmpRadarInst){cmpRadarInst.destroy();cmpRadarInst=null;}
+  const rCtx=document.getElementById('cmpRadar');
+  cmpRadarInst=new Chart(rCtx,{type:'radar',data:{labels:STATS,datasets:[{label:p1.name,data:STATS.map(s=>+p1[s]||0),backgroundColor:c1+'25',borderColor:c1,borderWidth:2,pointBackgroundColor:c1,pointRadius:3},{label:p2.name,data:STATS.map(s=>+p2[s]||0),backgroundColor:c2+'25',borderColor:c2,borderWidth:2,pointBackgroundColor:c2,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{min:0,max:99,ticks:{display:false,backdropColor:'transparent'},pointLabels:{color:'#7a8a9a',font:{size:10}},grid:{color:'rgba(255,255,255,.06)'}}},plugins:{legend:{position:'bottom',labels:{color:'#7a8a9a',font:{size:11},boxWidth:10,padding:12}}}}});
+  // Bars
+  document.getElementById('cmpBars').innerHTML=STATS.map(s=>{
+    const v1=+p1[s]||0,v2=+p2[s]||0,w=v1>v2?1:v2>v1?2:0;
+    return`<div class="cmp-bar-row"><div class="cmp-bar-side right"><div class="cmp-bar-bg" style="width:80px;"><div class="cmp-bar-fill" style="float:right;width:${Math.round(v1/99*100)}%;background:${c1};opacity:${w===1?1:.4}"></div></div><span style="font-size:12px;font-weight:${w===1?600:400}">${v1}</span>${w===1?`<span style="color:${c1};font-size:10px">▶</span>`:''}</div><span class="cmp-stat-label">${s}</span><div class="cmp-bar-side"><div class="cmp-bar-bg" style="width:80px;"><div class="cmp-bar-fill" style="width:${Math.round(v2/99*100)}%;background:${c2};opacity:${w===2?1:.4}"></div></div><span style="font-size:12px;font-weight:${w===2?600:400}">${v2}</span>${w===2?`<span style="color:${c2};font-size:10px">◀</span>`:''}</div></div>`;
+  }).join('');
+  // Verdict
+  const diff=Math.abs(n1-n2),better=n1>n2?p1.name:n2>n1?p2.name:null;
+  let v,vc,vb;
+  if(!better||diff<0.3){v='Joueurs équivalents.';vc='#1e8fff';vb='rgba(30,143,255,.1)';}
+  else if(diff<1){v=`${better} légèrement au-dessus (+${diff.toFixed(1)} pts).`;vc='#2ec864';vb='rgba(46,200,100,.1)';}
+  else{v=`${better} nettement supérieur (+${diff.toFixed(1)} pts).`;vc='#ff9f1a';vb='rgba(255,159,26,.1)';}
+  document.getElementById('cmpVerdict').innerHTML=`<div style="padding:12px 16px;border-radius:var(--radius-lg);background:${vb};border:1px solid ${vc}44;"><div style="font-size:11px;font-weight:600;color:${vc};margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em">Verdict</div><div style="font-size:13px;color:${vc}">${v}</div></div>`;
+}
+
+// ── TIER LIST ─────────────────────────────────────────────────
+function renderTierList(){
+  const fp=document.getElementById('tierPoste')?.value||'';
+  let players=[...BDD];
+  if(fp)players=players.filter(p=>p.poste===fp);
+  players.sort((a,b)=>rateNative(b)-rateNative(a));
+  const tiers=TIER_THRESHOLDS.map(t=>({...t,players:[]}));
+  players.forEach(p=>{const n=rateNative(p);const t=tiers.find(t=>n>=t.min)||tiers[tiers.length-1];t.players.push({...p,note:n});});
+  document.getElementById('tierListContent').innerHTML=tiers.map(t=>`
+    <div class="tier-row">
+      <div class="tier-label" style="background:${t.bg};border:2px solid ${t.border};color:${t.color}">${t.label}</div>
+      <div class="tier-slots">
+        ${t.players.map(p=>`<div class="tier-player" style="background:${avatarBg(p.poste)};color:${avatarColor(p.poste)}" onclick="openPlayerModal('${p.name.replace(/'/g,"\\'")}')"><span>${p.name}</span><span style="font-size:10px;opacity:.7"> ${p.note.toFixed(1)}</span></div>`).join('')||'<span style="font-size:12px;color:var(--text-muted)">—</span>'}
+      </div>
+    </div>`).join('');
+}
+
+// ── FORMATION ANALYSIS ────────────────────────────────────────
+function renderFormationAnalysis(){
+  const fi=+document.getElementById('formationPicker')?.value||0;
+  const f=FORMATIONS[fi]||FORMATIONS[0];
+  const lineup=buildOptimalLineup(f.schema);
+  const roles=SCHEMA_ROLES[f.schema]||[];
+  // Calcule scores par zone
+  const def=lineup.filter(p=>['GK','DF_C','LR','LG'].includes(p.role));
+  const mid=lineup.filter(p=>p.role.startsWith('MF'));
+  const att=lineup.filter(p=>['FW','ST'].includes(p.role));
+  function zoneScore(ps){if(!ps.length)return 0;return Math.round(ps.map(p=>ratePlayer(p,p.role)).reduce((a,b)=>a+b,0)/ps.length*10)/10;}
+  const ds=zoneScore(def),ms=zoneScore(mid),as=zoneScore(att);
+  const overall=zoneScore(lineup);
+  const conv=lineup.filter(p=>p.isConv).length;
+  document.getElementById('formationAnalysisContent').innerHTML=`
+    <div>
+      <div class="card">
+        <div class="card-title">Score global — ${f.nom} (${f.schema})</div>
+        <div style="font-size:40px;font-weight:700;color:${noteColor(overall)};margin-bottom:4px;">${overall}<span style="font-size:16px;color:var(--text-dim)">/10</span></div>
+        <div style="font-size:13px;color:var(--text-dim);margin-bottom:16px;">${f.info||''}</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${[['Défense',ds],[' Milieu',ms],['Attaque',as]].map(([k,s])=>`<div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;color:var(--text-dim)">${k}</span><span style="font-size:12px;font-weight:600;color:${noteColor(s)}">${s}/10</span></div><div style="height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;"><div style="width:${s*10}%;height:100%;background:${noteColor(s)};border-radius:4px;"></div></div></div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Reconversions nécessaires</div>
+        <div style="font-size:28px;font-weight:700;color:${conv>3?'#E24B4A':conv>1?'#ff9f1a':'#2ec864'}">${conv}</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:4px;">${conv===0?'Aucune reconversion requise':conv+' joueur(s) hors de leur poste naturel'}</div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-title">Composition optimale</div>
+        <div style="overflow-y:auto;max-height:500px;">
+          ${lineup.map(p=>{const n=ratePlayer(p,p.role);const meta=ROLE_META[p.role]||{label:p.role};const baseP=p.role.startsWith('DF')?'DF':p.role.startsWith('MF')?'MF':p.role==='GK'?'GK':'FW';return`<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--radius);margin-bottom:6px;background:var(--surface2);cursor:pointer;" onclick="openPlayerModal('${p.name.replace(/'/g,"\\'")}')"><span style="font-size:10px;padding:2px 6px;border-radius:4px;background:${avatarBg(baseP)};color:${avatarColor(baseP)}">${meta.label}</span><div style="width:28px;height:28px;border-radius:50%;background:${avatarBg(baseP)};color:${avatarColor(baseP)};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;">${p.name[0]}</div><span style="flex:1;font-size:13px;font-weight:500;">${p.name}</span>${p.isConv?'<span style="font-size:10px;color:#ff9f1a">Conv.</span>':''}${noteBadge(n)}</div>`;}).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── BUILDER ───────────────────────────────────────────────────
+function renderBuilderPool(){
+  const q=(document.getElementById('builderSearch')?.value||'').toLowerCase();
+  const used=new Set(Object.values(builderSlots).filter(Boolean).map(p=>p.name));
+  const pool=BDD.filter(p=>!used.has(p.name)&&(!q||p.name.toLowerCase().includes(q)));
+  document.getElementById('builderPool').innerHTML=pool.map(p=>{
+    const n=rateNative(p);
+    return`<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);cursor:pointer;" onclick="addToBuilder('${p.name.replace(/'/g,"\\'")}')"><div style="width:30px;height:30px;border-radius:50%;background:${avatarBg(p.poste)};color:${avatarColor(p.poste)};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;">${p.name[0]}</div><span style="flex:1;font-size:13px;font-weight:500;">${p.name}</span><span style="font-size:10px;padding:1px 6px;border-radius:4px;background:${avatarBg(p.poste)};color:${avatarColor(p.poste)}">${p.poste}</span>${noteBadge(n)}</div>`;
+  }).join('')||'<div style="font-size:13px;color:var(--text-dim);padding:1rem;">Aucun joueur disponible.</div>';
+}
+function getBuilderSlotList(){
+  const roles=SCHEMA_ROLES[builderSchema]||[];const list=[];
+  for(const [role,n] of roles)for(let i=0;i<n;i++)list.push({key:role+'_'+i,role});
+  return list;
+}
+function onBuilderFormationChange(){
+  const fi=+document.getElementById('builderFormation').value;
+  builderSchema=FORMATIONS[fi]?.schema||'4-4-2';
+  builderSlots={};renderBuilderPool();renderBuilderField();
+}
+function addToBuilder(name){
+  const p=BDD.find(x=>x.name===name); if(!p)return;
+  const slotList=getBuilderSlotList();const first=slotList.find(s=>!builderSlots[s.key]);
+  if(!first){alert('Plus de slots disponibles.');return;}
+  builderSlots[first.key]={...p,role:first.role,isConv:(NATIVE_ROLE[p.poste]||'MF_B')!==first.role};
+  renderBuilderPool();renderBuilderField();
+}
+function removeFromBuilder(key){delete builderSlots[key];renderBuilderPool();renderBuilderField();}
+function clearBuilder(){builderSlots={};renderBuilderPool();renderBuilderField();}
+function autoFillBuilder(){
+  const lineup=buildOptimalLineup(builderSchema);builderSlots={};
+  const sl=getBuilderSlotList();lineup.forEach((p,i)=>{if(sl[i])builderSlots[sl[i].key]={...p,role:sl[i].role,isConv:p.isConv};});
+  renderBuilderPool();renderBuilderField();
+}
+function renderBuilderField(){
+  const sl=getBuilderSlotList();
+  const rows={};sl.forEach(s=>{const fr=ROLE_META[s.role]?.fieldRow||'MF';if(!rows[fr])rows[fr]=[];rows[fr].push(s);});
+  const rowOrder=['GK','DF','MF','FW'];
+  document.getElementById('builderFieldSlots').innerHTML=rowOrder.filter(r=>rows[r]).map(row=>`<div class="field-row">${rows[row].map(s=>{const p=builderSlots[s.key];const meta=ROLE_META[s.role]||{label:s.role};if(p){const n=ratePlayer(p,s.role);const nc=noteColor(n);const nb=noteBg(n);const baseP=p.role.startsWith('DF')?'DF':p.role.startsWith('MF')?'MF':p.role==='GK'?'GK':'FW';return`<div class="slot" onclick="removeFromBuilder('${s.key}')"><div class="slot-circle" style="background:${nb};border-color:${nc};"><span style="font-size:12px;font-weight:600;color:${avatarColor(baseP)}">${p.name[0]}</span></div><span class="slot-name">${p.name.split(' ')[0]}</span><span class="slot-note" style="background:${nc}">${n.toFixed(1)}</span></div>`;}else{return`<div class="slot"><div class="slot-circle" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);border-style:dashed;"><span style="font-size:10px;color:rgba(255,255,255,.4)">${meta.label}</span></div><span class="slot-name" style="color:rgba(255,255,255,.3)">Vide</span></div>`;}}).join('')}</div>`).join('');
+  const lineup=Object.values(builderSlots).filter(Boolean);
+  const sc=lineup.length?Math.round(lineup.map(p=>ratePlayer(p,p.role)).reduce((a,b)=>a+b,0)/lineup.length*10)/10:0;
+  document.getElementById('builderScore').innerHTML=lineup.length?`Score : <strong style="color:${noteColor(sc)}">${sc}/10</strong> · ${lineup.length}/11 joueurs`:'En attente de joueurs...';
+}
+
+// ── RECOMMANDATIONS ───────────────────────────────────────────
+function renderRecomm(){
+  const roles=[{key:'GK',label:'Gardiens'},{key:'DF',label:'Défenseurs'},{key:'MF',label:'Milieux'},{key:'FW',label:'Attaquants'},{key:'ST',label:'Buteurs'}];
+  document.getElementById('recommContent').innerHTML=roles.map(r=>{
+    const players=BDD.filter(p=>p.poste===r.key).sort((a,b)=>rateNative(b)-rateNative(a)).slice(0,5);
+    if(!players.length)return'';
+    return`<div class="card" style="margin-bottom:12px;"><div class="card-title">${r.label}</div>${players.map((p,i)=>{const n=rateNative(p);return`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);" onclick="openPlayerModal('${p.name.replace(/'/g,"\\'")}')"><span style="font-size:12px;color:var(--text-muted);width:18px">${i+1}</span><div style="width:30px;height:30px;border-radius:50%;background:${avatarBg(p.poste)};color:${avatarColor(p.poste)};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">${p.name[0]}</div><span style="flex:1;font-size:13px;font-weight:500;cursor:pointer;">${p.name}</span><span style="font-size:11px;color:var(--text-dim)">moy.${avg(p)}</span>${noteBadge(n)}</div>`;}).join('')}</div>`;
+  }).join('')||'<div class="card" style="text-align:center;padding:2rem;color:var(--text-dim);">Aucun joueur dans la BDD.</div>';
+}
+
+// ── PERFS ─────────────────────────────────────────────────────
+function renderPerf(){
+  let buts=0,passes=0,occ=0,notes=[];
+  const rows=BDD.map(p=>{
+    const perf=perfData[p.name]||{buts:0,passes:0,occ:0};
+    buts+=perf.buts||0;passes+=perf.passes||0;occ+=perf.occ||0;
+    const n=rateNative(p);notes.push(n);
+    return`<tr><td style="font-weight:500">${p.name}</td><td>${p.poste}</td>
+      <td style="text-align:center"><input type="number" min="0" value="${perf.buts||0}" onchange="updatePerf('${p.name.replace(/'/g,"\\'")}','buts',this.value)" style="width:48px;text-align:center;padding:2px;border-radius:4px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;height:28px;"></td>
+      <td style="text-align:center"><input type="number" min="0" value="${perf.passes||0}" onchange="updatePerf('${p.name.replace(/'/g,"\\'")}','passes',this.value)" style="width:48px;text-align:center;padding:2px;border-radius:4px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;height:28px;"></td>
+      <td style="text-align:center"><input type="number" min="0" value="${perf.occ||0}" onchange="updatePerf('${p.name.replace(/'/g,"\\'")}','occ',this.value)" style="width:48px;text-align:center;padding:2px;border-radius:4px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:var(--font);font-size:12px;height:28px;"></td>
+      <td style="text-align:center">${noteBadge(n)}</td></tr>`;
+  });
+  document.getElementById('perfBody').innerHTML=rows.join('')||'<tr><td colspan="6" style="text-align:center;color:var(--text-dim);padding:1rem;">Aucun joueur</td></tr>';
+  const an=notes.length?Math.round(notes.reduce((a,b)=>a+b,0)/notes.length*10)/10:0;
+  ['perfButs','perfPasses','perfOcc','perfNote'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=[buts,passes,occ,an][i]||'—';});
+}
+function updatePerf(name,field,val){
+  if(!perfData[name])perfData[name]={buts:0,passes:0,occ:0};
+  perfData[name][field]=+val||0;savePerfData();
+}
+
+// ── HISTORY ───────────────────────────────────────────────────
+function renderHistoryPlayers(){
+  ['histPlayer','histViewPlayer'].forEach(id=>{
+    const el=document.getElementById(id); if(!el)return;
+    const cur=el.value;
+    el.innerHTML=(id==='histViewPlayer'?'<option value="">Sélectionner...</option>':'')+BDD.map(p=>`<option value="${p.name}" ${p.name===cur?'selected':''}>${p.name}</option>`).join('');
+  });
+}
+function addHistoryEntry(){
+  const player=document.getElementById('histPlayer')?.value;
+  const date=document.getElementById('histDate')?.value||new Date().toISOString().split('T')[0];
+  if(!player)return;
+  const p=BDD.find(x=>x.name===player); if(!p)return;
+  if(!historyData[player])historyData[player]=[];
+  historyData[player].push({date,stats:{...Object.fromEntries(STATS.map(s=>[s,+p[s]||0]))}});
+  historyData[player].sort((a,b)=>a.date.localeCompare(b.date));
+  saveHistoryData();renderHistory();
+}
+function renderHistoryChart(){
+  const player=document.getElementById('histViewPlayer')?.value; if(!player)return;
+  const entries=historyData[player]||[];
+  if(histChartInst){histChartInst.destroy();histChartInst=null;}
+  const ctx=document.getElementById('historyChart'); if(!ctx)return;
+  if(!entries.length){return;}
+  histChartInst=new Chart(ctx,{type:'line',data:{labels:entries.map(e=>e.date),datasets:STATS.map(s=>({label:s,data:entries.map(e=>e.stats[s]||0),borderColor:STAT_COLORS[s],backgroundColor:'transparent',borderWidth:2,pointRadius:3,tension:.3}))},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:99,ticks:{color:'#7a8a9a'},grid:{color:'rgba(255,255,255,.04)'}},x:{ticks:{color:'#7a8a9a'},grid:{color:'rgba(255,255,255,.04)'}}},plugins:{legend:{position:'bottom',labels:{color:'#7a8a9a',font:{size:10},boxWidth:10,padding:10}}}}});
+}
+function renderHistory(){
+  renderHistoryPlayers();
+  renderHistoryChart();
+  const all=[];
+  Object.entries(historyData).forEach(([name,entries])=>entries.forEach(e=>all.push({name,date:e.date,stats:e.stats})));
+  all.sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('historyList').innerHTML=all.slice(0,20).map(e=>{
+    const avgVal=Math.round(STATS.map(s=>e.stats[s]||0).reduce((a,b)=>a+b,0)/STATS.length*10)/10;
+    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:11px;color:var(--text-dim);width:80px;flex-shrink:0;">${e.date}</span><span style="font-weight:500;flex:1;">${e.name}</span><span style="font-size:11px;color:var(--text-dim);">moy. ${avgVal}</span></div>`;
+  }).join('')||'<div style="font-size:13px;color:var(--text-dim);padding:1rem;">Aucune entrée enregistrée.</div>';
+}
+
+// ── MATCH ─────────────────────────────────────────────────────
+function addEvent(icon,label){
+  currentMatchEvents.push({icon,label,time:new Date().toLocaleTimeString('fr',{hour:'2-digit',minute:'2-digit'})});
+  renderMatchEvents();
+}
+function renderMatchEvents(){
+  document.getElementById('matchEvents').innerHTML=currentMatchEvents.slice().reverse().map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;"><span>${e.icon}</span><span style="flex:1">${e.label}</span><span style="color:var(--text-dim)">${e.time}</span></div>`).join('');
+}
+function saveMatch(){
+  const s1=+document.getElementById('matchScore1').value||0;
+  const s2=+document.getElementById('matchScore2').value||0;
+  const opp=document.getElementById('matchOpponent')?.value||'Adversaire';
+  const result=s1>s2?'V':s1<s2?'D':'N';
+  matchHistory.unshift({date:new Date().toLocaleDateString('fr'),score:`${s1}-${s2}`,opponent:opp,result,events:[...currentMatchEvents]});
+  saveMatchHistory();
+  currentMatchEvents=[];renderMatchEvents();renderMatchHistory();
+  document.getElementById('matchScore1').value=0;document.getElementById('matchScore2').value=0;
+  document.getElementById('matchOpponent').value='';
+}
+function renderMatchHistory(){
+  const colors={V:'#2ec864',D:'#E24B4A',N:'#ff9f1a'};
+  document.getElementById('matchHistory').innerHTML=matchHistory.slice(0,10).map(m=>`<div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--radius);background:var(--surface2);margin-bottom:6px;"><span style="font-size:11px;padding:2px 8px;border-radius:6px;background:${colors[m.result]}22;color:${colors[m.result]};font-weight:600;">${m.result}</span><span style="font-size:14px;font-weight:700;font-family:var(--font-display);letter-spacing:.04em;">${m.score}</span><span style="flex:1;font-size:13px;">vs ${m.opponent}</span><span style="font-size:11px;color:var(--text-dim);">${m.date}</span></div>`).join('')||'<div style="font-size:13px;color:var(--text-dim);padding:1rem;">Aucun match enregistré.</div>';
+}
+
+// ── IMPORT ────────────────────────────────────────────────────
+function loadJsonFile(event){
+  const file=event.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{document.getElementById('jsonPaste').value=e.target.result;parseJsonImport();};
+  reader.readAsText(file);
+}
+function clearImport(){document.getElementById('jsonPaste').value='';document.getElementById('importStatus').textContent='En attente...';document.getElementById('importPreview').style.display='none';}
+function parseJsonImport(){
+  const raw=document.getElementById('jsonPaste')?.value||'';
+  try{
+    let data=JSON.parse(raw);if(data&&data.players)data=data.players;
+    if(!Array.isArray(data))throw new Error('Tableau attendu');
+    const valid=data.filter(p=>p.name||p.Joeur);
+    document.getElementById('importStatus').textContent=valid.length+' joueur(s) détecté(s)';
+    document.getElementById('importPreview').style.display=valid.length?'block':'none';
+    document.getElementById('importCount').textContent='('+valid.length+')';
+    document.getElementById('importList').innerHTML=valid.map(p=>{const n=p.name||p.Joeur;const a=Math.round(STATS.map(s=>+(p[s]||0)).reduce((a,b)=>a+b,0)/STATS.length*10)/10;return`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;"><span style="font-weight:500;flex:1">${n}</span><span style="font-size:10px;color:var(--text-dim)">${p.poste||p.Poste||'?'} · moy ${a}</span></div>`;}).join('');
+  }catch(e){document.getElementById('importStatus').textContent='JSON invalide: '+e.message;document.getElementById('importPreview').style.display='none';}
+}
+function applyImport(){
+  try{
+    let data=JSON.parse(document.getElementById('jsonPaste').value);
+    if(data&&data.players)data=data.players;
+    let added=0,updated=0;
+    data.forEach(p=>{
+      const name=p.name||p.Joeur; if(!name)return;
+      const entry={name,poste:p.poste||p.Poste||'MF',...Object.fromEntries(STATS.map(s=>[s,+(p[s]||0)]))};
+      const idx=BDD.findIndex(x=>x.name===name);
+      if(idx>=0){BDD[idx]=entry;updated++;}else{BDD.push(entry);added++;}
+    });
+    saveBDD();renderBDD();renderOverview();
+    alert(`${added} ajouté(s), ${updated} mis à jour.`);
+  }catch(e){alert('Erreur: '+e.message);}
+}
+function addManualPlayer(){
+  const name=document.getElementById('manualName')?.value?.trim(); if(!name){alert('Nom requis.');return;}
+  const poste=document.getElementById('manualPoste')?.value||'MF';
+  const entry={name,poste,...Object.fromEntries(STATS.map(s=>[s,+(document.getElementById('ms'+s)?.value)||0]))};
+  const idx=BDD.findIndex(x=>x.name===name);
+  if(idx>=0)BDD[idx]=entry;else BDD.push(entry);
+  saveBDD();renderBDD();renderOverview();renderHistoryPlayers();
+  document.getElementById('manualName').value='';
+  STATS.forEach(s=>{const el=document.getElementById('ms'+s);if(el)el.value=50;});
+  alert(name+' ajouté !');
+}
+function exportBDD(){
+  const blob=new Blob([JSON.stringify(BDD,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`inazuma_${GAME_ID}_bdd.json`;a.click();
+}
+function clearBDD(){if(!confirm('Vider toute la BDD ?'))return;BDD=[];saveBDD();renderBDD();renderOverview();}
+
+// ── CLOSE DROPDOWNS ON CLICK OUTSIDE ─────────────────────────
+document.addEventListener('click',function(e){
+  [1,2].forEach(n=>{
+    const panel=document.getElementById('cmpPanel'+n);
+    const drop=document.getElementById('cmpDrop'+n);
+    if(panel&&drop&&!drop.contains(e.target)){panel.classList.remove('open');document.getElementById('cmpTrigger'+n)?.classList.remove('open');}
+  });
+});
+
+// ── START ─────────────────────────────────────────────────────
+
+// ── AUTO INIT ──
+(function() {
+  try {
+    const savedUser = localStorage.getItem('ie_user');
+    const savedGame = localStorage.getItem('ie_selected_game');
+    if (savedUser && savedGame) {
+      const user = JSON.parse(savedUser);
+      currentUser = user;
+      showDashboard(savedGame);
+    } else {
+      showLanding();
+    }
+  } catch(e) {
+    showLanding();
+  }
+})();
+</script>
+</body>
+</html>
